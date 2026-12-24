@@ -2,10 +2,20 @@
 
 > 家族共通規則與踩坑請見 [KNOWLEDGE-TWO-PLAYER.md](../../webapp-kit/docs/KNOWLEDGE-TWO-PLAYER.md) 與 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)。
 
-## 目前狀態（v001 · 本機預覽完成，待試玩與授權存檔發布）
+## 目前狀態（v001 · 本機已提交，待 GitHub 建庫冷卻後補推與開 Pages）
 - **授權**：**GNU GPL-3.0-or-later**（專案例外：內建單執行緒 YaneuraOu NNUE KP256 WASM ＋ 內嵌 SuishoPetite 權重，免 `SharedArrayBuffer` / COOP / COEP，單檔 `offline.html` 約 1.27 MB）。
-- **尚未 `git init` / `git commit` / 推送 GitHub / 寫入 `webApps`**（依指示等使用者試玩確認「發布」後再執行）。
-- **區網預覽**：`http://192.168.1.25:4187/`（Port 4187，避開 4190）。
+- **本機 Git**：已建立獨立儲存庫（分支 `main`，首發提交 `8440657a50e03441ba29c9edc593934d33a3f14b`）。
+- **遠端 GitHub / Pages（待補推）**：因同帳號短時間內連續建立多個新儲存庫觸發 GitHub `createRepository` 頻率限制，待數分鐘冷卻後執行下方指令即可一次完成建庫、推送與啟用 Pages。
+- **Local 清單**：已透過 `catalog.mjs --add shogi-master "將棋大師"` 登記。
+
+## 冷卻後補推與啟用 Pages 指令
+```powershell
+Set-Location C:\projects\webApp\shogi-master
+gh repo create peterkuo/shogi-master --public --description "Offline Shogi Master powered by Grandmaster-strength YaneuraOu NNUE WebAssembly (GPL-3.0), MultiPV evaluation, classic study & Tsume-Shogi, endgame setup, and P2P multiplayer." --homepage "https://peterkuo.github.io/shogi-master/" --source . --remote origin --push
+gh api -X POST repos/peterkuo/shogi-master/pages -f "source[branch]=main" -f "source[path]=/"
+# Pages 上線後同步公開目錄 webApps：
+node ../webapp-kit/tools/publish-app.mjs shogi-master --sync
+```
 
 ## 單向同步與驗收指令
 ```powershell
@@ -14,8 +24,3 @@ node tools/offline.mjs
 node --test tools/verify.mjs tests/shogi-master.test.mjs
 node tools/preview.mjs 4187 --lan 192.168.1.25
 ```
-- `sync-ui.mjs` 單向同步 `../shogi` 之 `engine.js`、`classics.js`、`app.js`、`style.css`、`qr.js`、`pvp.js`、`locales.js`、`index.html` 與 `lite-ai.js`（源自 `../shogi/ai.js`），保留本專案獨立 `ai.js`、`config.js`、`vendor/yaneuraou/`、`LICENSE` 與 `sw.js`。
-
-## 已驗收項目
-- `tools/verify.mjs`：16/16 PASS；`tests/shogi-master.test.mjs`：YaneuraOu NNUE WASM L6 + MultiPV 評估 + `opponentLevel` + LiteAI L1–L5 全部 PASS；桌機 `1280×800` 與手機 `390×844` 實機 Edge E2E 0 錯誤 0px 溢出、QR `<svg>` 180×180 實機渲染過關。
-- **下一步**：等使用者於區網預覽試玩確認後，再詢問是否進行首次 Git 提交、建立 GitHub Repo、發布 Pages 並登記 `webApps`。
