@@ -1,0 +1,15 @@
+{
+  "name": "Shogi Master",
+  "short_name": "Shogi Master",
+  "description": "Offline Shogi powered by Grandmaster-strength YaneuraOu NNUE WebAssembly with MultiPV evaluation, classic study, Tsume-Shogi setup, online P2P, and SFEN/KIF/CSA support.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#f4f1e8",
+  "icons": [
+    { "src": "./icons/app-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

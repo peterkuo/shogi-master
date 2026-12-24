@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="Shogi Master — offline Japanese Chess powered by Grandmaster-strength YaneuraOu NNUE WebAssembly with MultiPV evaluation, classic study, Tsume-Shogi setup, and SFEN/KIF/CSA.">
+  <title>Shogi Master</title>
+  <!-- web:head -->
+  <link rel="canonical" href="https://peterkuo.github.io/shogi-master/">
+  <link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/shogi-master/">
+  <link rel="alternate" hreflang="en" href="https://peterkuo.github.io/shogi-master/?lang=en">
+  <link rel="alternate" hreflang="zh-TW" href="https://peterkuo.github.io/shogi-master/?lang=zh-TW">
+  <link rel="alternate" hreflang="zh-CN" href="https://peterkuo.github.io/shogi-master/?lang=zh-CN">
+  <link rel="alternate" hreflang="ja" href="https://peterkuo.github.io/shogi-master/?lang=ja">
+  <link rel="alternate" hreflang="ko" href="https://peterkuo.github.io/shogi-master/?lang=ko">
+  <link rel="alternate" hreflang="es" href="https://peterkuo.github.io/shogi-master/?lang=es">
+  <link rel="alternate" hreflang="pt" href="https://peterkuo.github.io/shogi-master/?lang=pt">
+  <link rel="alternate" hreflang="fr" href="https://peterkuo.github.io/shogi-master/?lang=fr">
+  <link rel="alternate" hreflang="de" href="https://peterkuo.github.io/shogi-master/?lang=de">
+  <link rel="alternate" hreflang="it" href="https://peterkuo.github.io/shogi-master/?lang=it">
+  <link rel="alternate" hreflang="ru" href="https://peterkuo.github.io/shogi-master/?lang=ru">
+  <link rel="alternate" hreflang="tr" href="https://peterkuo.github.io/shogi-master/?lang=tr">
+  <link rel="alternate" hreflang="ar" href="https://peterkuo.github.io/shogi-master/?lang=ar">
+  <link rel="alternate" hreflang="hi" href="https://peterkuo.github.io/shogi-master/?lang=hi">
+  <link rel="alternate" hreflang="bn" href="https://peterkuo.github.io/shogi-master/?lang=bn">
+  <link rel="alternate" hreflang="id" href="https://peterkuo.github.io/shogi-master/?lang=id">
+  <link rel="alternate" hreflang="vi" href="https://peterkuo.github.io/shogi-master/?lang=vi">
+  <link rel="alternate" hreflang="th" href="https://peterkuo.github.io/shogi-master/?lang=th">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./config.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./lite-ai.js"></script>
+  <script defer src="./ai.js"></script>
+  <script defer src="./classics.js"></script>
+  <script defer src="./qr.js"></script>
+  <script defer src="./pvp.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="title-group">
+        <strong id="appTitle" data-text="appTitle">Shogi Master</strong>
+        <span id="modeBadge" class="mode-badge"></span>
+        <span class="version-line" dir="ltr"><small id="version"></small> <small class="author-tag">by TaiOne</small></span>
+      </div>
+      <div class="top-controls">
+        <select id="levelSelect" aria-label="Difficulty"></select>
+        <span id="pvpRoomBadge" class="pvp-badge" hidden></span>
+        <select id="localOrientSelect" class="pvp-orient-select" aria-label="Board layout" hidden>
+          <option value="face" data-text="pvpOrientFace">Face-to-face (tablet)</option>
+          <option value="same" data-text="pvpOrientSame">Same direction (desktop)</option>
+          <option value="flip" data-text="pvpOrientFlip">Auto-flip (phone)</option>
+        </select>
+        <button id="pvpRulesBtn" type="button" class="mini-pill" hidden data-text="pvpRulesBtn">Rules</button>
+        <select id="language" aria-label="Language"></select>
+        <button id="quickShareBtn" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7"/><path d="M21 12H10a7 7 0 0 0-7 7v1"/></svg></button>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="status-bar" role="status" aria-live="polite">
+      <span id="statusText"></span>
+      <div class="status-right">
+        <button id="impasseBtn" type="button" class="mini-pill accent-pill" hidden data-text="declareImpasse">Declare Impasse</button>
+        <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
+        <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
+        <span id="statusMeta" dir="ltr"></span>
+      </div>
+    </div>
+
+    <div id="pvpConsentBanner" class="pvp-banner" hidden role="alert">
+      <span id="pvpConsentText"></span>
+      <div class="pvp-banner-actions">
+        <button id="pvpDeclineBtn" type="button" class="small-btn" data-text="pvpDecline">Decline</button>
+        <button id="pvpAcceptBtn" type="button" class="small-btn primary-btn" data-text="pvpAccept">Accept</button>
+      </div>
+    </div>
+
+    <div id="pvpOppAssistBar" class="pvp-opp-assist" hidden></div>
+
+    <div id="pvpDrawResignBar" class="pvp-banner" hidden>
+      <div class="pvp-banner-actions">
+        <button id="pvpBarDrawBtn" type="button" class="small-btn" data-text="pvpOfferDraw">Offer draw</button>
+        <button id="pvpBarResignBtn" type="button" class="small-btn danger-btn" data-text="pvpResign">Resign</button>
+        <button id="pvpBarCancelBtn" type="button" class="small-btn" data-text="cancel">Cancel</button>
+      </div>
+    </div>
+
+    <div id="moveLog" class="move-log" aria-label="Move history"></div>
+
+    <div id="copyFallbackRow" class="copy-fallback" hidden>
+      <span id="copyFallbackLabel"></span>
+      <input id="copyFallbackInput" type="text" readonly dir="ltr">
+      <button id="copyFallbackClose" type="button" class="icon-close" aria-label="Close">×</button>
+    </div>
+
+    <section class="board-stage" aria-label="Shogi Board">
+      <div id="komadaiTop" class="komadai" aria-label="Top captured pieces"></div>
+      <div id="boardWrap" class="board-wrap">
+        <svg id="boardSvg" viewBox="0 0 460 500" role="application" aria-label="Shogi board"></svg>
+      </div>
+      <div id="komadaiBottom" class="komadai" aria-label="Bottom captured pieces"></div>
+    </section>
+
+    <nav id="playBar" class="action-bar" aria-label="Game controls">
+      <div class="move-slot">
+        <button id="undoBtn" type="button">
+          <span class="btn-icon" aria-hidden="true">↶</span>
+          <span class="btn-label" data-text="undo">Undo</span>
+        </button>
+        <button id="redoBtn" type="button">
+          <span class="btn-icon" aria-hidden="true">↷</span>
+          <span class="btn-label" data-text="redo">Forward</span>
+        </button>
+        <button id="swapBtn" type="button">
+          <span class="btn-icon" aria-hidden="true">⇅</span>
+          <span class="btn-label" data-text="swap">Swap</span>
+        </button>
+      </div>
+      <div id="evalSlot" class="eval-slot">
+        <button id="evalBtn" type="button" aria-pressed="false">
+          <span class="btn-icon" aria-hidden="true">◎</span>
+          <span class="btn-label" data-text="evaluate">Evaluate</span>
+        </button>
+        <select id="evalSelfSelect" class="eval-mini-sel" aria-label="Eval depth"></select>
+        <select id="evalOpponentSelect" class="eval-mini-sel" aria-label="Opponent strength"></select>
+      </div>
+      <div id="bottomEndSlot" class="end-slot">
+        <button id="newGameQuickBtn" type="button" aria-haspopup="dialog">
+          <span class="btn-icon" aria-hidden="true">↺</span>
+          <span class="btn-label" data-text="newGameShort">New game</span>
+        </button>
+        <button id="menuBtn" type="button" aria-haspopup="dialog">
+          <span class="btn-icon" aria-hidden="true">☰</span>
+          <span class="btn-label" data-text="modesMenu">Modes</span>
+        </button>
+      </div>
+    </nav>
+
+    <section id="studyBar" class="study-bar" hidden aria-label="Study controls">
+      <div class="study-info">
+        <strong id="studyTitle"></strong>
+        <span id="studyMeta"></span>
+      </div>
+      <p id="studyDesc" class="study-desc"></p>
+      <div class="study-controls">
+        <button id="studyFirstBtn" type="button" aria-label="First">|◀</button>
+        <button id="studyPrevBtn" type="button" aria-label="Previous">◀</button>
+        <button id="studyNextBtn" type="button" aria-label="Next">▶</button>
+        <button id="studyLastBtn" type="button" aria-label="Last">▶|</button>
+        <button id="studyAutoBtn" type="button" data-text="studyAuto">Auto</button>
+        <button id="studyGuessBtn" type="button" data-text="studyGuess">Guess</button>
+        <button id="studyPlayFromHereBtn" type="button" class="primary-btn" data-text="studyPlayFromHere">Play from here</button>
+        <button id="studyPickBtn" type="button" data-text="studyPickAnother">Library</button>
+        <button id="studyExitBtn" type="button" data-text="studyExit">Exit Study</button>
+      </div>
+    </section>
+
+    <section id="setupBar" class="setup-bar" hidden aria-label="Endgame setup">
+      <div class="setup-header">
+        <div class="setup-toggles">
+          <button id="setupTurnBtn" type="button" class="pill-btn"></button>
+          <button id="setupFlipToolBtn" type="button" class="pill-btn" data-text="setupToolFlip">Flip +/-</button>
+          <button id="setupEraseToolBtn" type="button" class="pill-btn" data-text="setupToolErase">Erase</button>
+          <button id="setupShareBtn" type="button" class="pill-btn" data-text="setupShare">Share Setup</button>
+        </div>
+        <span class="setup-hint" id="setupHint" data-text="setupHint">Tap a piece below, then tap the board.</span>
+      </div>
+      <div id="trayGote" class="piece-tray" aria-label="Gote pieces"></div>
+      <div id="traySente" class="piece-tray" aria-label="Sente pieces"></div>
+      <div class="setup-actions">
+        <button id="setupClearBtn" type="button" data-text="setupClear">Kings only</button>
+        <button id="setupResetBtn" type="button" data-text="setupReset">Initial board</button>
+        <button id="setupStartBtn" type="button" class="primary-btn" data-text="setupStart">Play from here</button>
+        <button id="setupCancelBtn" type="button" data-text="cancel">Cancel</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="promoDialog" class="modal compact-modal">
+    <h3 data-text="promotePrompt">Promote this piece?</h3>
+    <div class="modal-actions">
+      <button id="promoYesBtn" type="button" class="primary-btn" data-text="promoteYes">Promote (成)</button>
+      <button id="promoNoBtn" type="button" data-text="promoteNo">Keep (不成)</button>
+    </div>
+  </dialog>
+
+  <dialog id="menuDialog" class="modal">
+    <div class="modal-head">
+      <h2 data-text="menuTitle">Modes & Tools</h2>
+      <button type="button" class="icon-close" data-close-dialog="menuDialog" aria-label="Close">×</button>
+    </div>
+    <div class="menu-list">
+      <button id="menuVsAiBtn" type="button" class="menu-item" data-text="menuVsAi">Single Player vs AI</button>
+      <button id="menuLocal2pBtn" type="button" class="menu-item" data-text="menuLocal2p">Local 2 Players</button>
+      <button id="menuOnline2pBtn" type="button" class="menu-item" data-text="menuOnline2p">Online P2P Room</button>
+      <button id="menuStudyBtn" type="button" class="menu-item" data-text="menuStudy">Classic Study & Tsume-Shogi</button>
+      <button id="menuSetupBtn" type="button" class="menu-item" data-text="menuSetup">Endgame / Tsume Setup</button>
+      <button id="menuIoBtn" type="button" class="menu-item" data-text="menuIo">Save / Load Record (SFEN / KIF / CSA)</button>
+      <div class="menu-row">
+        <span data-text="menuPieceStyle">Piece Labels</span>
+        <select id="pieceStyleSelect" aria-label="Piece Labels">
+          <option value="kanji" data-text="pieceStyleKanji">Kanji (玉飛角)</option>
+          <option value="intl" data-text="pieceStyleIntl">Intl (K R B)</option>
+        </select>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="newGameDialog" class="modal compact-modal">
+    <div class="modal-head">
+      <h2 data-text="newGameTitle">New Game</h2>
+      <button type="button" class="icon-close" data-close-dialog="newGameDialog" aria-label="Close">×</button>
+    </div>
+    <div class="menu-list">
+      <button id="newSenteBtn" type="button" class="menu-item primary-btn" data-text="playAsSente">Play as Sente ☗ (First)</button>
+      <button id="newGoteBtn" type="button" class="menu-item" data-text="playAsGote">Play as Gote ☖ (Second)</button>
+    </div>
+  </dialog>
+
+  <dialog id="studyDialog" class="modal wide-modal">
+    <div class="modal-head">
+      <h2 data-text="studyTitle">Classic Study & Tsume-Shogi</h2>
+      <button type="button" class="icon-close" data-close-dialog="studyDialog" aria-label="Close">×</button>
+    </div>
+    <div class="study-filters">
+      <input id="studySearchInput" type="search" data-placeholder="studySearch" placeholder="Search title or opening…">
+      <div class="study-cats" id="studyCats">
+        <button type="button" class="pill-btn active" data-cat="all" data-text="studyCatAll">All</button>
+        <button type="button" class="pill-btn" data-cat="opening" data-text="studyCatOpening">Openings</button>
+        <button type="button" class="pill-btn" data-cat="master" data-text="studyCatMaster">Master Motifs</button>
+        <button type="button" class="pill-btn" data-cat="tsume" data-text="studyCatTsume">Tsume-Shogi</button>
+      </div>
+    </div>
+    <div id="studyList" class="study-list"></div>
+  </dialog>
+
+  <dialog id="ioDialog" class="modal wide-modal">
+    <div class="modal-head">
+      <h2 data-text="ioTitle">Save / Load Game Record</h2>
+      <button type="button" class="icon-close" data-close-dialog="ioDialog" aria-label="Close">×</button>
+    </div>
+    <label class="field-label" for="ioExportArea" data-text="ioExportLabel">Current SFEN / KIF / CSA</label>
+    <textarea id="ioExportArea" class="code-area" rows="4" readonly dir="ltr"></textarea>
+    <div class="btn-row">
+      <button id="ioCopySfenBtn" type="button" data-text="ioCopySfen">Copy SFEN</button>
+      <button id="ioCopyKifBtn" type="button" data-text="ioCopyKif">Copy KIF</button>
+      <button id="ioCopyCsaBtn" type="button" data-text="ioCopyCsa">Copy CSA</button>
+      <button id="ioDownloadBtn" type="button" data-text="ioDownloadTxt">Download .txt</button>
+    </div>
+    <hr class="modal-sep">
+    <label class="field-label" for="ioImportArea" data-text="ioImportLabel">Paste SFEN, USI, KIF, or CSA to load</label>
+    <textarea id="ioImportArea" class="code-area" rows="4" dir="ltr"></textarea>
+    <div class="btn-row">
+      <button id="ioImportBtn" type="button" class="primary-btn" data-text="ioImportBtn">Load Record</button>
+      <span id="ioImportStatus" class="inline-status"></span>
+    </div>
+  </dialog>
+
+  <dialog id="pvpDialog" class="modal wide-modal">
+    <div class="modal-head">
+      <h2 data-text="pvpTitle">Online P2P & Spectators</h2>
+      <button type="button" class="icon-close" data-close-dialog="pvpDialog" aria-label="Close">×</button>
+    </div>
+    <div class="pvp-section">
+      <div class="btn-row">
+        <button id="pvpCreateBtn" type="button" class="primary-btn" data-text="pvpCreate">Create Room</button>
+        <input id="pvpJoinInput" type="text" inputmode="numeric" maxlength="6" placeholder="1234" aria-label="Room code">
+        <button id="pvpJoinBtn" type="button" data-text="pvpJoin">Join Room</button>
+        <button id="pvpSpectateBtn" type="button" data-text="pvpSpectate">Watch Room</button>
+      </div>
+      <div id="pvpActiveInfo" class="pvp-active-info" hidden>
+        <div class="pvp-status-line">
+          <strong id="pvpDialogRoomCode"></strong>
+          <span id="pvpDialogStatus"></span>
+          <span id="pvpDialogSpectators"></span>
+        </div>
+        <div id="pvpQrBox" class="qr-box"></div>
+        <div class="btn-row">
+          <button id="pvpCopyInviteBtn" type="button" data-text="shareRoomLink">Copy Room Invite</button>
+          <button id="pvpCopySpectateBtn" type="button" data-text="shareSpectateLink">Copy Spectate Link</button>
+          <button id="pvpLeaveBtn" type="button" class="danger-btn" data-text="pvpLeave">Leave Room</button>
+        </div>
+      </div>
+    </div>
+    <hr class="modal-sep">
+    <div class="pvp-rules-box">
+      <h3 data-text="pvpRulesTitle">2-Player Rules & Computer Assist</h3>
+      <div class="menu-row">
+        <label for="ruleUndoSelect" data-text="pvpUndoRule">Undo Policy</label>
+        <select id="ruleUndoSelect">
+          <option value="consent" data-text="pvpUndoConsent">Ask opponent</option>
+          <option value="none" data-text="pvpUndoNone">Disabled</option>
+        </select>
+      </div>
+      <div class="menu-row">
+        <label for="ruleAssistSelect" data-text="pvpAssistRule">Computer Assist</label>
+        <select id="ruleAssistSelect">
+          <option value="off" data-text="pvpAssistOff">Off</option>
+          <option value="both" data-text="pvpAssistBoth">Both sides</option>
+          <option value="sente" data-text="pvpAssistSente">Sente ☗ only</option>
+          <option value="gote" data-text="pvpAssistGote">Gote ☖ only</option>
+        </select>
+      </div>
+      <div class="menu-row">
+        <label for="ruleAssistCapSelect" data-text="pvpAssistCap">Assist Strength</label>
+        <select id="ruleAssistCapSelect">
+          <option value="1">Lv.1</option>
+          <option value="2">Lv.2</option>
+          <option value="3" selected>Lv.3</option>
+          <option value="4">Lv.4</option>
+          <option value="5">Lv.5</option>
+          <option value="6">Lv.6</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <button id="pvpApplyRulesBtn" type="button" class="primary-btn" data-text="pvpApplyRules">Apply Rules</button>
+        <span id="pvpRulesNote" class="inline-status"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="shareDialog" class="modal compact-modal">
+    <div class="modal-head">
+      <h2 data-text="shareTitle">Share Game</h2>
+      <button type="button" class="icon-close" data-close-dialog="shareDialog" aria-label="Close">×</button>
+    </div>
+    <div id="shareQrBox" class="qr-box"></div>
+    <p id="shareUrlLabel" class="share-url" dir="ltr"></p>
+    <div class="btn-row">
+      <button id="shareCopyLinkBtn" type="button" class="primary-btn" data-text="shareCopyLink">Copy Link</button>
+      <button id="shareCopySfenBtn" type="button" data-text="shareCopySfen">Copy SFEN</button>
+      <button id="shareCopyKifBtn" type="button" data-text="shareCopyKif">Copy KIF</button>
+    </div>
+    <div id="shareRoomRow" class="btn-row" hidden>
+      <button id="shareRoomInviteBtn" type="button" data-text="shareRoomLink">Copy Room Invite</button>
+      <button id="shareRoomSpectateBtn" type="button" data-text="shareSpectateLink">Copy Spectate Link</button>
+    </div>
+  </dialog>
+
+  <dialog id="helpDialog" class="modal wide-modal" aria-labelledby="guide">
+    <div class="modal-head">
+      <h2 id="guide" data-text="helpTitle">Shogi Guide</h2>
+      <button type="button" class="icon-close" data-close-dialog="helpDialog" aria-label="Close">×</button>
+    </div>
+    <div class="help-body">
+      <p data-html="helpRules"></p>
+      <p data-html="helpLevels"></p>
+      <p data-html="helpShortcuts"></p>
+      <hr class="modal-sep">
+      <!-- web:install -->
+      <button id="update" type="button" hidden data-text="checkUpdate">Check & install update</button>
+      <p data-text="browserUpdates">In a browser tab, refreshing automatically checks for newer releases.</p>
+      <p id="updateStatus" role="status" aria-live="polite"></p>
+      <a id="offline" href="./offline.html" download="shogi-master.html" class="offline-link" data-text="downloadOffline">Download offline HTML</a>
+      <p data-text="downloadHelp">Save a single self-contained HTML file (Ctrl+S / ⌘S) to play offline anywhere.</p>
+      <details id="versions"><summary data-text="olderVersions">Older versions</summary><p><span data-text="pastCurrent">Current</span>: <bdi id="activeVersion" dir="ltr"></bdi></p><p id="versionNotice"></p><ul id="pastVersions"></ul><button id="allVersions" type="button" hidden data-text="showAllVersions">Show all</button></details>
+      <!-- /web:install -->
+      <div class="help-footer">
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · GNU GPL-3.0-or-later (YaneuraOu NNUE WASM)</a>
+        <a href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener" data-text="otherApps">More TaiOne Apps</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="appToast" popover="manual" class="app-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
