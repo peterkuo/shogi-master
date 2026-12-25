@@ -301,7 +301,7 @@ test('archive index is complete, newest first, with isolated, fixed, licensed co
       .replace(/fetch\('\.\/vendor\/yaneuraou\/[^']+'\)/g, '');
     assert.doesNotMatch(checkedHtml,/serviceWorker|goatcounter|indexedDB|sessionStorage|\bfetch\s*\(/i);
     for (const call of html.matchAll(/localStorage\.\w+\((.*)/g)) {
-      assert.ok(call[1].startsWith("'archive:xiangqi-master:"+version+":' + "),file);
+      assert.ok(call[1].startsWith("'archive:shogi-master:"+version+":' + "),file);
     }
   }
   assert.deepEqual(readdirSync('history').sort(),files.sort());

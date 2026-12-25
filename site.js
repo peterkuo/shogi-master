@@ -2,6 +2,9 @@
 
 // Preserve any game in progress before applying an installed-app reload.
 function canApplyUpdate() {
+  if (typeof window !== 'undefined' && typeof window.shogiCanApplyUpdate === 'function') {
+    return window.shogiCanApplyUpdate();
+  }
   if (typeof window !== 'undefined' && typeof window.xiangqiCanApplyUpdate === 'function') {
     return window.xiangqiCanApplyUpdate();
   }

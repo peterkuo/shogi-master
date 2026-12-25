@@ -6,8 +6,13 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Shogi Master — offline Japanese Chess powered by Grandmaster-strength YaneuraOu NNUE WebAssembly with MultiPV evaluation, classic study, Tsume-Shogi setup, and SFEN/KIF/CSA.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shogi Master">
+  <meta property="og:description" content="Offline Japanese Chess powered by Grandmaster-strength YaneuraOu NNUE WebAssembly with MultiPV evaluation, classic study, Tsume-Shogi setup, and SFEN/KIF/CSA.">
   <title>Shogi Master</title>
   <!-- web:head -->
+  <meta property="og:url" content="https://peterkuo.github.io/shogi-master/">
+  <meta property="og:image" content="https://peterkuo.github.io/shogi-master/icons/app-512.png">
   <link rel="canonical" href="https://peterkuo.github.io/shogi-master/">
   <link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/shogi-master/">
   <link rel="alternate" hreflang="en" href="https://peterkuo.github.io/shogi-master/?lang=en">
@@ -340,7 +345,8 @@
     <div id="shareQrBox" class="qr-box"></div>
     <p id="shareUrlLabel" class="share-url" dir="ltr"></p>
     <div class="btn-row">
-      <button id="shareCopyLinkBtn" type="button" class="primary-btn" data-text="shareCopyLink">Copy Link</button>
+      <button id="shareNativeBtn" type="button" class="primary-btn" data-text="share">Share</button>
+      <button id="shareCopyLinkBtn" type="button" data-text="shareCopyLink">Copy Link</button>
       <button id="shareCopySfenBtn" type="button" data-text="shareCopySfen">Copy SFEN</button>
       <button id="shareCopyKifBtn" type="button" data-text="shareCopyKif">Copy KIF</button>
     </div>
@@ -374,6 +380,15 @@
       </div>
     </div>
   </dialog>
+
+  <div id="errorRescueBanner" class="error-rescue" hidden role="alert">
+    <span data-text="errorRescueMsg">Something unexpected happened. Your game can be restored.</span>
+    <div class="error-rescue-actions">
+      <button id="errorResetBtn" type="button" class="small-btn" data-text="errorResetBtn">Reset data</button>
+      <button id="errorReloadBtn" type="button" class="small-btn primary-btn" data-text="errorReloadBtn">Reload</button>
+      <button id="errorRescueClose" type="button" class="icon-close" aria-label="Close">×</button>
+    </div>
+  </div>
 
   <div id="appToast" popover="manual" class="app-toast" role="status" aria-live="polite"></div>
 </body>

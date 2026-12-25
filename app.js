@@ -14,6 +14,7 @@
     downloadPrefix: 'shogi', levels: [1, 2, 3, 4, 5, 6], defaultLevel: 3
   };
   const STORAGE_KEY = 'taione:' + CFG.id + ':v1';
+  const SCHEMA_VERSION = 1;
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const LANG_NAMES = {
@@ -108,11 +109,15 @@
     return viewPly === states.length - 1;
   }
 
-  // Toast near trigger button (Top-layer popover="manual")
+  // Toast near trigger button (Top-layer popover="manual", ~1.8s fade-out, zero layout shift)
   let toastTimer = null;
+  let toastFadeTimer = null;
   function showToast(text, anchorEl = null) {
     const el = $('appToast');
     if (!el) return;
+    clearTimeout(toastTimer);
+    clearTimeout(toastFadeTimer);
+    el.classList.remove('is-leaving');
     el.textContent = text;
     try {
       if (el.matches(':popover-open')) el.hidePopover();
@@ -132,29 +137,66 @@
     }
     el.style.left = Math.round(x) + 'px';
     el.style.top = Math.round(y) + 'px';
-    clearTimeout(toastTimer);
+    toastFadeTimer = setTimeout(() => {
+      el.classList.add('is-leaving');
+    }, 1550);
     toastTimer = setTimeout(() => {
-      try { if (el.matches(':popover-open')) el.hidePopover(); } catch {}
-    }, 2200);
+      try { if (el.matches(':popover-open')) el.hidePopover(); } catch { el.style.display = 'none'; }
+      el.classList.remove('is-leaving');
+    }, 1800);
   }
 
   async function copyText(text, anchorEl = null) {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
+        await Promise.race([
+          navigator.clipboard.writeText(text),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('clipboard-timeout')), 300))
+        ]);
         showToast(t('shareCopied'), anchorEl);
         return true;
       }
     } catch {}
-    // Fallback row
+    // Fallback 1: execCommand('copy') inside the active modal (so top-layer inert never blocks selection).
+    try {
+      const host = document.querySelector('dialog[open]') || document.body;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      host.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand && document.execCommand('copy');
+      ta.remove();
+      if (ok) {
+        showToast(t('shareCopied'), anchorEl);
+        return true;
+      }
+    } catch {}
+    // Fallback 2: visible readonly input row (and highlight visible share URL if inside an open modal)
+    const activeDlg = document.querySelector('dialog[open]');
+    if (activeDlg && activeDlg.id === 'shareDialog' && $('shareUrlLabel') && window.getSelection) {
+      try {
+        const range = document.createRange();
+        range.selectNodeContents($('shareUrlLabel'));
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch {}
+    }
     const row = $('copyFallbackRow');
     const inp = $('copyFallbackInput');
     if (row && inp) {
-      $('copyFallbackLabel').textContent = t('shareCopied');
+      $('copyFallbackLabel').textContent = t('shareCopyLink');
       inp.value = text;
       row.hidden = false;
-      inp.focus();
-      inp.select();
+      if (!activeDlg) {
+        inp.focus();
+        inp.select();
+      }
     }
     return false;
   }
@@ -170,10 +212,11 @@
     }
   }
 
-  // Persistence
+  // Persistence (versioned schema + safe fallback on corrupted JSON or restricted storage)
   function saveLocal() {
     try {
       const payload = {
+        schemaVersion: SCHEMA_VERSION,
         langPref, level, pieceStyle, localOrient,
         mode: (mode === 'online' || mode === 'spectate' || mode === 'setup') ? 'ai' : mode,
         humanSide, initialSfen,
@@ -185,23 +228,39 @@
   }
 
   function loadLocal() {
+    let raw = null;
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const d = JSON.parse(raw);
-      if (d.langPref) langPref = d.langPref;
-      if (d.level >= 1 && d.level <= 6) level = Number(d.level);
-      if (d.pieceStyle === 'kanji' || d.pieceStyle === 'intl') pieceStyle = d.pieceStyle;
-      if (d.localOrient) localOrient = d.localOrient;
-      if (d.humanSide === 'b' || d.humanSide === 'w') humanSide = d.humanSide;
-      if (d.mode === 'ai' || d.mode === 'local') mode = d.mode;
-      if (d.initialSfen && Array.isArray(d.movesUsi)) {
-        const parsed = loadFromSfenAndUsi(d.initialSfen, d.movesUsi);
-        if (parsed) {
-          viewPly = Math.max(0, Math.min(states.length - 1, Number(d.viewPly) || states.length - 1));
-        }
+      raw = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return;
+    }
+    if (!raw) return;
+    let d = null;
+    try {
+      d = JSON.parse(raw);
+    } catch {
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      return;
+    }
+    if (!d || typeof d !== 'object' || Array.isArray(d)) {
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      return;
+    }
+    // Seamlessly accept legacy records without schemaVersion (migrated on next save).
+    const ver = Number(d.schemaVersion) || 0;
+    if (ver > SCHEMA_VERSION) return;
+    if (typeof d.langPref === 'string' && (d.langPref === 'auto' || messages[d.langPref])) langPref = d.langPref;
+    if (Number.isInteger(Number(d.level)) && Number(d.level) >= 1 && Number(d.level) <= 6) level = Number(d.level);
+    if (d.pieceStyle === 'kanji' || d.pieceStyle === 'intl') pieceStyle = d.pieceStyle;
+    if (d.localOrient === 'same' || d.localOrient === 'face' || d.localOrient === 'flip') localOrient = d.localOrient;
+    if (d.humanSide === 'b' || d.humanSide === 'w') humanSide = d.humanSide;
+    if (d.mode === 'ai' || d.mode === 'local') mode = d.mode;
+    if (typeof d.initialSfen === 'string' && Array.isArray(d.movesUsi)) {
+      const parsed = loadFromSfenAndUsi(d.initialSfen, d.movesUsi);
+      if (parsed) {
+        viewPly = Math.max(0, Math.min(states.length - 1, Number(d.viewPly) || states.length - 1));
       }
-    } catch {}
+    }
   }
 
   function loadFromSfenAndUsi(sfen, usiList) {
@@ -313,6 +372,17 @@
     document.querySelectorAll('[data-placeholder]').forEach(el => {
       const key = el.getAttribute('data-placeholder');
       if (key) el.setAttribute('placeholder', t(key));
+    });
+    if ($('quickShareBtn')) {
+      $('quickShareBtn').setAttribute('aria-label', t('share'));
+      $('quickShareBtn').setAttribute('title', t('share'));
+    }
+    if ($('help')) {
+      $('help').setAttribute('aria-label', t('help'));
+      $('help').setAttribute('title', t('help') + ' (?)');
+    }
+    document.querySelectorAll('.icon-close').forEach(btn => {
+      btn.setAttribute('aria-label', t('close'));
     });
     if ($('version') && typeof RELEASE !== 'undefined') $('version').textContent = RELEASE;
     populateSelectors();
@@ -497,7 +567,13 @@
             : `translate(${cx},${cy}) rotate(180)`
         });
 
-        // Pentagonal Shogi Koma polygon
+        // Subtle drop shadow + Pentagonal Shogi Koma polygon
+        const shadow = svgEl('polygon', {
+          points: '0,-18.5 15,-10.5 18.2,20.8 -18.2,20.8 -15,-10.5',
+          fill: 'rgba(58, 40, 18, 0.24)'
+        });
+        g.appendChild(shadow);
+
         const poly = svgEl('polygon', {
           points: '0,-20 15,-12 18,19 -18,19 -15,-12',
           fill: '#f7edd4',
@@ -506,6 +582,15 @@
           'stroke-linejoin': 'round'
         });
         g.appendChild(poly);
+
+        const inner = svgEl('polygon', {
+          points: '0,-18.2 13.4,-11 16.2,17.2 -16.2,17.2 -13.4,-11',
+          fill: 'none',
+          stroke: 'rgba(255, 252, 240, 0.72)',
+          'stroke-width': 0.9,
+          'pointer-events': 'none'
+        });
+        g.appendChild(inner);
 
         const pt = E.pieceType(p);
         const promoted = E.isPromoted(pt);
@@ -1036,8 +1121,13 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'study-card';
-      btn.innerHTML = `<span class="study-card-title">${title}</span>` +
-        `<span class="study-card-meta">${players} · ${g.moves.length} moves</span>`;
+      const titleEl = document.createElement('span');
+      titleEl.className = 'study-card-title';
+      titleEl.textContent = title;
+      const metaEl = document.createElement('span');
+      metaEl.className = 'study-card-meta';
+      metaEl.textContent = `${players} · ${g.moves.length} moves`;
+      btn.append(titleEl, metaEl);
       btn.onclick = () => {
         $('studyDialog').close();
         enterStudyGame(g);
@@ -1281,19 +1371,37 @@
     }
   }
 
-  // Share dialog
-  function openShareDialog() {
+  function getCleanShareUrl() {
     const st = mode === 'setup'
       ? { board: setupBoard, hands: setupHands, turn: setupTurn, moveNumber: 1 }
       : currentState();
+    if (mode === 'online' || mode === 'spectate') {
+      return buildShareUrl({ room: pvpRoomCode });
+    }
     const sfen = E.toSfen(st);
-    const url = (mode === 'online' || mode === 'spectate')
-      ? buildShareUrl({ room: pvpRoomCode })
-      : buildShareUrl({ sfen });
+    return sfen === E.INITIAL_SFEN ? buildShareUrl() : buildShareUrl({ sfen });
+  }
+
+  // Share dialog
+  function openShareDialog() {
+    const url = getCleanShareUrl();
     $('shareUrlLabel').textContent = url;
     renderQrInto($('shareQrBox'), url);
     $('shareRoomRow').hidden = !(mode === 'online' || mode === 'spectate');
     $('shareDialog').showModal();
+  }
+
+  async function triggerNativeOrCopyShare(anchorEl) {
+    const url = $('shareUrlLabel').textContent || getCleanShareUrl();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: t('appTitle'), text: t('appTitle'), url });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyText(url, anchorEl);
   }
 
   // I/O Dialog (Export & Import SFEN / USI / KIF / CSA)
@@ -1581,6 +1689,9 @@
     });
 
     // Share dialog
+    if ($('shareNativeBtn')) {
+      $('shareNativeBtn').addEventListener('click', e => triggerNativeOrCopyShare(e.currentTarget));
+    }
     $('shareCopyLinkBtn').addEventListener('click', e => copyText($('shareUrlLabel').textContent, e.currentTarget));
     $('shareCopySfenBtn').addEventListener('click', e => {
       const st = mode === 'setup' ? { board: setupBoard, hands: setupHands, turn: setupTurn, moveNumber: 1 } : currentState();
@@ -1589,6 +1700,54 @@
     $('shareCopyKifBtn').addEventListener('click', e => copyText(E.exportKif(initialSfen, moves.slice(0, viewPly)), e.currentTarget));
     $('shareRoomInviteBtn').addEventListener('click', e => copyText(buildShareUrl({ room: pvpRoomCode }), e.currentTarget));
     $('shareRoomSpectateBtn').addEventListener('click', e => copyText(buildShareUrl({ spectate: pvpRoomCode }), e.currentTarget));
+
+    // Backdrop click to dismiss non-forced dialogs
+    document.querySelectorAll('dialog.modal').forEach(dlg => {
+      if (dlg.id === 'promoDialog') return;
+      dlg.addEventListener('click', e => {
+        if (e.target === dlg) dlg.close();
+      });
+    });
+
+    // Unified keyboard shortcuts (? opens help, Esc clears selection when no modal is open)
+    document.addEventListener('keydown', e => {
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+      if (e.key === '?' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const helpDlg = $('helpDialog');
+        if (helpDlg && !helpDlg.open) {
+          e.preventDefault();
+          helpDlg.showModal();
+        }
+      } else if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {
+        if (selectedSq >= 0 || selectedHandPt > 0) {
+          selectedSq = -1;
+          selectedHandPt = 0;
+          renderBoard();
+          renderKomadai();
+        }
+      }
+    });
+
+    // Error rescue actions
+    if ($('errorResetBtn')) {
+      $('errorResetBtn').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        if ($('errorRescueBanner')) $('errorRescueBanner').hidden = true;
+        document.querySelectorAll('dialog[open]').forEach(d => d.close());
+        startFreshGame('ai', 'b');
+      });
+    }
+    if ($('errorReloadBtn')) {
+      $('errorReloadBtn').addEventListener('click', () => {
+        history.go(0);
+      });
+    }
+    if ($('errorRescueClose')) {
+      $('errorRescueClose').addEventListener('click', () => {
+        if ($('errorRescueBanner')) $('errorRescueBanner').hidden = true;
+      });
+    }
 
     // P2P dialog & banners
     $('pvpRulesBtn').addEventListener('click', () => {
@@ -1668,6 +1827,21 @@
       triggerAiMove();
     }
   }
+
+  // Global safety net for unexpected runtime errors
+  let errorShown = false;
+  function showErrorRescue(reason) {
+    if (errorShown) return;
+    if (reason && reason.name === 'AbortError') return;
+    const msg = typeof reason === 'string' ? reason : (reason && reason.message ? reason.message : '');
+    if (msg && /Script error\.?$/i.test(msg)) return;
+    errorShown = true;
+    const banner = $('errorRescueBanner');
+    if (banner) banner.hidden = false;
+  }
+  window.addEventListener('error', e => showErrorRescue(e && (e.error || e.message)));
+  window.addEventListener('unhandledrejection', e => showErrorRescue(e && e.reason));
+  window.shogiCanApplyUpdate = () => moves.length === 0 || Boolean(currentState().winner);
 
   // Boot
   function init() {

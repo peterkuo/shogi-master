@@ -1,25 +1,43 @@
 # 專案交接｜shogi-master（將棋大師）
 
-> 家族共通規則與踩坑請見 [KNOWLEDGE-TWO-PLAYER.md](../../webapp-kit/docs/KNOWLEDGE-TWO-PLAYER.md) 與 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)。
+> 家族共通規則與踩坑請見 [KNOWLEDGE-TWO-PLAYER.md](../../webapp-kit/docs/KNOWLEDGE-TWO-PLAYER.md) 與 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)；專案四層知識見 [KNOWLEDGE.md](./KNOWLEDGE.md)。
 
-## 目前狀態（v001 · 本機已提交，待 GitHub 建庫冷卻後補推與開 Pages）
-- **授權**：**GNU GPL-3.0-or-later**（專案例外：內建單執行緒 YaneuraOu NNUE KP256 WASM ＋ 內嵌 SuishoPetite 權重，免 `SharedArrayBuffer` / COOP / COEP，單檔 `offline.html` 約 1.27 MB）。
-- **本機 Git**：已建立獨立儲存庫（分支 `main`，首發提交 `8440657a50e03441ba29c9edc593934d33a3f14b`）。
-- **遠端 GitHub / Pages（待補推）**：因同帳號短時間內連續建立多個新儲存庫觸發 GitHub `createRepository` 頻率限制，待數分鐘冷卻後執行下方指令即可一次完成建庫、推送與啟用 Pages。
-- **Local 清單**：已透過 `catalog.mjs --add shogi-master "將棋大師"` 登記。
+## 目標與目前狀態（v002 · 本機已升級與驗收，待遠端建庫補推）
+- **版本**：`v002`（由 `v001` 升級；`v001` 離線快照已封存於 `history/v001.html` 與 `history/index.json`）。
+- **授權**：**GNU GPL-3.0-or-later**（專案例外：內建單執行緒 YaneuraOu NNUE KP256 WASM ＋ 內嵌 SuishoPetite 權重，免 `SharedArrayBuffer` / COOP / COEP，單檔 `offline.html` 完全離線運行）。
+- **遠端 GitHub / Pages（`remote_pending`）**：尚無 `origin` 遠端（先前同帳號短時間大量建庫觸發 GitHub `createRepository` 頻率限制）。冷卻後執行下方指令即可建庫、推送並啟用 Pages。
+- **公開清單（`webApps`）**：本輪未修改，待協調者統一批次同步。
 
-## 冷卻後補推與啟用 Pages 指令
+## v002 本輪規範升級與 UI 打磨摘要（對齊 `webapp-kit` `d6540e5`）
+- **四層知識庫**：重構 [KNOWLEDGE.md](./KNOWLEDGE.md)（≤ 150 行：願景／憲法／真人原話 → 技術真相 → 核心決策與踩坑 → 收件區）。
+- **防禦性前端底線**：`localStorage` 全部包 `try/catch`、加入 `schemaVersion: 1`（相容舊無版號遷移）與損毀 JSON 安全清除降級；新增全域 `error`/`unhandledrejection` 逃生提示列（`#errorRescueBanner`：「重設設定」＋「重新載入」`history.go(0)`）；確認 Zero CDN Drift。
+- **共用 Design Tokens 與無障礙／視覺打磨**：補齊 `--line`、`--tap-min: 44px`、全域 `:focus-visible`、`@media (prefers-reduced-motion: reduce)`；主要互動鍵達 ≥44×44px；調深 `.komadai-empty`（`#44321a`）與 `--muted`（`#5c574d`）穩過 WCAG AA；`tabular-nums` 防數字跳動；五角將棋駒（Koma）新增立體投影與內框質感；按鈕按壓回饋與 modal 柔入動畫；手機 `390×844` 收斂為 `max-width: 342px` 棋盤使全 3 排按鍵一屏可見且 0px 水平溢位；`renderStudyDialogList()` 改用 `textContent` 防 XSS。
+- **微互動與 R053 分享**：補齊 Open Graph（`og:type`/`title`/`description`/`url`/`image`）；Toast 改為 1.8s Top-layer 平滑淡出且不擠動版面；補齊 `?`（開說明）、`Esc`（關彈窗／取消選取）與既有 `Ctrl/⌘+S` 下載離線單檔；於 `#shareDialog` 內新增主分享鍵 `#shareNativeBtn`（優先 `navigator.share`，降級複製乾淨網址並跳 1.8s Toast），保留 `#quickShareBtn` 獨立分享彈窗＋QR 符合棋類憲法；`copyText()` 補上 `300ms` 超時與 modal 內 `execCommand('copy')` + URL 自動反白備援。
+- **18 語系與殘留修正**：18 語系補齊 `errorRescueMsg`/`errorResetBtn`/`errorReloadBtn`（並更新主要語系快捷鍵提示），同步本地化頂部按鈕與關閉鍵 `aria-label`/`title`；修正 `tools/history.mjs`、`tools/verify.mjs` 與 `site.js` 的 `xiangqi-master` 殘留。
+- **GitHub Actions CI**：新增 `.github/workflows/verify.yml`、`tools/smoke.mjs`，並於 `tools/preview.mjs` 匯出 `isAllowedPreviewFile`。
+
+## 已測項目與結果（全數 PASS）
+- `node --test tools/verify.mjs tests/shogi-master.test.mjs`：**17/17 PASS**（含 18 語系、離線單檔與 GPL 授權、SW 快取隔離、`history/v001.html` 隔離驗證、L1–L5 輕量＋L6 YaneuraOu WASM＋MultiPV＋Mate-in-1）。
+- Edge 無頭 CDP 煙霧測試（靜態掃描＋實機瀏覽器＋`file://`）：**全數 PASS**
+  - 桌面 `1280×800`：0 console/pageerror、0 HTTP>=400、0px 水平溢位、40 枚棋子、所有主按鍵 ≥44×44px 可見。
+  - 手機 `390×844`：0px 水平溢位、`boardW=342, boardBottom=598`，全 3 排 44px 主按鍵一屏可見。
+  - 核心互動＋持久化：7g7f 落子、`schemaVersion: 1`、重整完整還原；損毀 JSON 安全清除降級不白屏。
+  - R053＋QR＋Toast：QR `177×177`、`navigator.share` 呼叫成功、無原生分享降級複製並顯示「已複製！」且 1.8s 後自動關閉。
+  - 快捷鍵 `?`、Study 12 題安全 DOM 渲染、錯誤逃生列顯示與「重設設定」復原、YaneuraOu WASM 評估（`"勝率 53% · 推薦：▲7六歩"`）。
+  - 離線單檔 `file:///.../offline.html`：0 錯誤、40 枚棋子、`v002`、QR 正常渲染、乾淨正式網址。
+
+## 注意事項與下一步
+- **單向同步提醒**：本輪 R2 修改直接做在 `shogi-master`；下次若由 `../shogi` 執行 `node tools/sync-ui.mjs`，**務必先將本輪變更合入 `../shogi`** 以免覆蓋。
+- **待實機項目**：實機 iOS Safari / Android Chrome 原生系統分享面板與觸控手感待遠端發布後抽檢。
+- **冷卻後補推與啟用 Pages**：
 ```powershell
 Set-Location C:\projects\webApp\shogi-master
 gh repo create peterkuo/shogi-master --public --description "Offline Shogi Master powered by Grandmaster-strength YaneuraOu NNUE WebAssembly (GPL-3.0), MultiPV evaluation, classic study & Tsume-Shogi, endgame setup, and P2P multiplayer." --homepage "https://peterkuo.github.io/shogi-master/" --source . --remote origin --push
 gh api -X POST repos/peterkuo/shogi-master/pages -f "source[branch]=main" -f "source[path]=/"
-# Pages 上線後同步公開目錄 webApps：
-node ../webapp-kit/tools/publish-app.mjs shogi-master --sync
 ```
 
-## 單向同步與驗收指令
+## 本機驗證與預覽指令
 ```powershell
-node tools/sync-ui.mjs
 node tools/offline.mjs
 node --test tools/verify.mjs tests/shogi-master.test.mjs
 node tools/preview.mjs 4187 --lan 192.168.1.25

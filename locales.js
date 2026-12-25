@@ -157,7 +157,7 @@ const messages = {
     "helpTitle": "Shogi Guide",
     "helpRules": "<strong>Standard Hon-Shogi Rules:</strong> 9×9 board, Sente ☗ moves first. Captured pieces join your hand (Komadai) and may be dropped on empty squares. Enforces <strong>Nifu</strong> (no two unpromoted pawns on one file), <strong>Uchifuzume</strong> (no drop-pawn checkmate), mandatory promotion on dead ranks, <strong>Sennichite</strong> (4-fold repetition; perpetual check loses), and <strong>Impasse Declaration</strong> (King + 10 pieces in enemy zone, ≥28 pts Sente / ≥27 pts Gote).",
     "helpLevels": "<strong>6 Grandmaster WASM Levels:</strong> Lv.1–Lv.5 inherit the calibrated lightweight JS engine for instant zero-cold-start play; Lv.6 Grandmaster and Evaluate run full-strength <strong>YaneuraOu NNUE (SuishoPetite)</strong> in single-threaded WebAssembly.<br><strong>License:</strong> GNU GPL-3.0-or-later (unlike MIT-licensed lightweight Shogi).",
-    "helpShortcuts": "<strong>Controls & Study:</strong> Tap a piece (or hand piece) then tap destination. Tap any move in the scrollable log to review, evaluate, or branch off. Export or paste SFEN, USI, KIF, or CSA records anytime.",
+    "helpShortcuts": "<strong>Controls & Study:</strong> Tap a piece (or hand piece) then tap destination. Tap any move in the scrollable log to review, evaluate, or branch off. Export or paste SFEN, USI, KIF, or CSA records anytime. Shortcuts: ? Help, Esc Close/Deselect, Ctrl/⌘+S Save offline HTML.",
     "checkUpdate": "Check & install update",
     "checking": "Checking…",
     "latest": "Already up to date.",
@@ -180,7 +180,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "Something unexpected happened. Your game can be restored.",
+    "errorResetBtn": "Reset data",
+    "errorReloadBtn": "Reload"
   },
   "zh-TW": {
     "appTitle": "將棋大師",
@@ -338,7 +341,7 @@ const messages = {
     "helpTitle": "將棋操作與規則說明",
     "helpRules": "<strong>標準本將棋規則：</strong>9×9 盤面，先手 ☗ 先行。吃掉的敵子會進入己方持駒台，可於空白格打入。嚴格實作<strong>二步</strong>（同筋不可有兩枚未成步）、<strong>打步詰</strong>（禁止打步直接將死）、無處可去強制成駒、<strong>千日手</strong>（同局面含持駒出現 4 次判和；連續王手千日手判王手方負）與<strong>入玉宣言</strong>（玉與 10 枚己子入敵陣，大駒 5 分／小駒 1 分，先手 ≥28 分／後手 ≥27 分即可宣言獲勝）。",
     "helpLevels": "<strong>六級特級大師 WASM 引擎：</strong>Lv.1–Lv.5 承繼輕量版已校準引擎（零冷啟動、手感一致）；Lv.6「特級大師」與「◎ 評估」全火力運行單執行緒 <strong>YaneuraOu NNUE（SuishoPetite）</strong> WebAssembly，對標人類職業天花板。<br><strong>授權特別說明：</strong>因內建 YaneuraOu WASM 引擎，本特級大師版採 <strong>GNU GPL-3.0-or-later</strong> 授權；若需 MIT 授權版本請改用輕量版「將棋」。",
-    "helpShortcuts": "<strong>操作與棋譜：</strong>點擊盤面或持駒台棋子再點落點。點選上方棋譜任一手可跳步檢視、評估或從該步分支續下；「存／讀棋譜」支援 SFEN、USI、KIF 與 CSA 手動貼上還原。",
+    "helpShortcuts": "<strong>操作與棋譜：</strong>點擊盤面或持駒台棋子再點落點。點選上方棋譜任一手可跳步檢視、評估或從該步分支續下；「存／讀棋譜」支援 SFEN、USI、KIF 與 CSA 手動貼上還原。 快捷鍵：? 開啟說明、Esc 關閉彈窗／取消選取、Ctrl/⌘+S 下載離線單檔。",
     "checkUpdate": "檢查更新並安裝",
     "checking": "檢查更新中…",
     "latest": "目前已是最新版本。",
@@ -361,7 +364,10 @@ const messages = {
     "pastFailed": "無法載入版本清單。",
     "openPast": "開啟",
     "savePast": "下載",
-    "otherApps": "更多 TaiOne 小工具"
+    "otherApps": "更多 TaiOne 小工具",
+    "errorRescueMsg": "發生未預期錯誤，可重設資料或重新載入以恢復。",
+    "errorResetBtn": "重設設定",
+    "errorReloadBtn": "重新載入"
   },
   "zh-CN": {
     "appTitle": "将棋大师",
@@ -519,7 +525,7 @@ const messages = {
     "helpTitle": "将棋操作与规则说明",
     "helpRules": "<strong>标准本将棋规则：</strong>9×9 盘面，先手 ☗ 先行。吃子进持驹台可打入。严格执行<strong>二步</strong>、<strong>打步诘</strong>、无处可去强制成驹、<strong>千日手</strong>（连续王手千日手判王手方负）与<strong>入玉宣言</strong>。",
     "helpLevels": "<strong>六级特级大师 WASM 引擎：</strong>Lv.1–Lv.5 承继轻量版已校准引擎；Lv.6“特级大师”与评估全火力运行单线程 <strong>YaneuraOu NNUE（SuishoPetite）</strong> WebAssembly。<br><strong>授权说明：</strong>本特级大师版采用 <strong>GNU GPL-3.0-or-later</strong> 授权；如需 MIT 版本请使用轻量版“将棋”。",
-    "helpShortcuts": "<strong>操作与棋谱：</strong>点击盘面或持驹台棋子再点落点。点击上方棋谱任一手可跳步检视、评估或分支续下；支持 SFEN / USI / KIF / CSA 粘贴导入。",
+    "helpShortcuts": "<strong>操作与棋谱：</strong>点击盘面或持驹台棋子再点落点。点击上方棋谱任一手可跳步检视、评估或分支续下；支持 SFEN / USI / KIF / CSA 粘贴导入。 快捷键：? 打开说明、Esc 关闭弹窗／取消选取、Ctrl/⌘+S 下载离线单文件。",
     "checkUpdate": "检查更新并安装",
     "checking": "检查更新中…",
     "latest": "已是最新版本。",
@@ -542,7 +548,10 @@ const messages = {
     "pastFailed": "无法加载版本列表。",
     "openPast": "打开",
     "savePast": "下载",
-    "otherApps": "更多 TaiOne 小工具"
+    "otherApps": "更多 TaiOne 小工具",
+    "errorRescueMsg": "发生未预期错误，可重设数据或重新载入以恢复。",
+    "errorResetBtn": "重设设置",
+    "errorReloadBtn": "重新载入"
   },
   "ja": {
     "appTitle": "将棋マスター",
@@ -700,7 +709,7 @@ const messages = {
     "helpTitle": "将棋ガイド",
     "helpRules": "<strong>本将棋ルール：</strong>9×9盤、先手 ☗ 先行。二歩・打ち歩詰め・行き所のない駒・連続王手の千日手（反則負け）・27点入玉宣言法に完全対応。",
     "helpLevels": "<strong>6段階マスターエンジン：</strong>Lv.1〜5は軽量版エンジンで即応、Lv.6と評価値は単一スレッド版 <strong>やねうら王 NNUE（水匠Petite）</strong> WebAssemblyで動作します。<br><strong>ライセンス：</strong>GNU GPL-3.0-or-later。",
-    "helpShortcuts": "<strong>操作：</strong>盤上や持駒をタップして着手。棋譜欄から任意の手へ戻って検討・分岐再開が可能です。",
+    "helpShortcuts": "<strong>操作：</strong>盤上や持駒をタップして着手。棋譜欄から任意の手へ戻って検討・分岐再開が可能です。 ショートカット：? ヘルプ、Esc 閉じる／選択解除、Ctrl/⌘+S オフライン保存。",
     "checkUpdate": "更新を確認して適用",
     "checking": "確認中…",
     "latest": "最新バージョンです。",
@@ -723,7 +732,10 @@ const messages = {
     "pastFailed": "一覧を読み込めませんでした。",
     "openPast": "開く",
     "savePast": "保存",
-    "otherApps": "他の TaiOne アプリ"
+    "otherApps": "他の TaiOne アプリ",
+    "errorRescueMsg": "予期しないエラーが発生しました。データをリセットするか再読み込みできます。",
+    "errorResetBtn": "設定をリセット",
+    "errorReloadBtn": "再読み込み"
   },
   "ko": {
     "appTitle": "쇼기 마스터",
@@ -904,7 +916,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "예기치 않은 오류가 발생했습니다. 데이터를 초기화하거나 다시 불러올 수 있습니다.",
+    "errorResetBtn": "설정 초기화",
+    "errorReloadBtn": "다시 불러오기"
   },
   "es": {
     "appTitle": "Maestro de Shogi",
@@ -1085,7 +1100,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "Ocurrió un error inesperado. Puedes restaurar la partida.",
+    "errorResetBtn": "Restablecer datos",
+    "errorReloadBtn": "Recargar"
   },
   "pt": {
     "appTitle": "Mestre de Shogi",
@@ -1266,7 +1284,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "Ocorreu um erro inesperado. Você pode restaurar o jogo.",
+    "errorResetBtn": "Redefinir dados",
+    "errorReloadBtn": "Recarregar"
   },
   "fr": {
     "appTitle": "Maître de Shogi",
@@ -1447,7 +1468,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "Une erreur inattendue est survenue. Vous pouvez restaurer la partie.",
+    "errorResetBtn": "Réinitialiser",
+    "errorReloadBtn": "Recharger"
   },
   "de": {
     "appTitle": "Shogi Meister",
@@ -1628,7 +1652,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "Ein unerwarteter Fehler ist aufgetreten. Du kannst das Spiel wiederherstellen.",
+    "errorResetBtn": "Zurücksetzen",
+    "errorReloadBtn": "Neu laden"
   },
   "it": {
     "appTitle": "Maestro di Shogi",
@@ -1809,7 +1836,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "Si è verificato un errore imprevisto. Puoi ripristinare la partita.",
+    "errorResetBtn": "Reimposta dati",
+    "errorReloadBtn": "Ricarica"
   },
   "ru": {
     "appTitle": "Мастер сёги",
@@ -1990,7 +2020,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "Произошла непредвиденная ошибка. Вы можете восстановить игру.",
+    "errorResetBtn": "Сбросить данные",
+    "errorReloadBtn": "Перезагрузить"
   },
   "tr": {
     "appTitle": "Şogi Ustası",
@@ -2171,7 +2204,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "Beklenmeyen bir hata oluştu. Oyunu geri yükleyebilirsiniz.",
+    "errorResetBtn": "Verileri sıfırla",
+    "errorReloadBtn": "Yeniden yükle"
   },
   "ar": {
     "appTitle": "أستاذ الشوغي",
@@ -2352,7 +2388,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "حدث خطأ غير متوقع. يمكنك استعادة اللعبة.",
+    "errorResetBtn": "إعادة ضبط البيانات",
+    "errorReloadBtn": "إعادة التحميل"
   },
   "hi": {
     "appTitle": "शोगी मास्टर",
@@ -2533,7 +2572,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "एक अप्रत्याशित त्रुटि हुई। आप गेम को पुनर्स्थापित कर सकते हैं।",
+    "errorResetBtn": "डेटा रीसेट करें",
+    "errorReloadBtn": "पुनः लोड करें"
   },
   "bn": {
     "appTitle": "শোগি মাস্টার",
@@ -2714,7 +2756,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "একটি অপ্রত্যাशিত ত্রুটি ঘটেছে। আপনি গেমটি পুনরুদ্ধার করতে পারেন।",
+    "errorResetBtn": "ডেটা রিসেট করুন",
+    "errorReloadBtn": "রিলোড করুন"
   },
   "id": {
     "appTitle": "Master Shogi",
@@ -2895,7 +2940,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "Terjadi kesalahan tak terduga. Permainan dapat dipulihkan.",
+    "errorResetBtn": "Reset data",
+    "errorReloadBtn": "Muat ulang"
   },
   "vi": {
     "appTitle": "Cờ Shogi Đại Sư",
@@ -3076,7 +3124,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "Đã xảy ra lỗi ngoài ý muốn. Bạn có thể khôi phục ván cờ.",
+    "errorResetBtn": "Đặt lại dữ liệu",
+    "errorReloadBtn": "Tải lại"
   },
   "th": {
     "appTitle": "เซียนโชงิ",
@@ -3257,7 +3308,10 @@ const messages = {
     "pastFailed": "Could not load version list.",
     "openPast": "Open",
     "savePast": "Save",
-    "otherApps": "More TaiOne Apps"
+    "otherApps": "More TaiOne Apps",
+    "errorRescueMsg": "เกิดข้อผิดพลาดที่ไม่คาดคิด คุณสามารถกู้คืนเกมได้",
+    "errorResetBtn": "รีเซ็ตข้อมูล",
+    "errorReloadBtn": "โหลดใหม่"
   }
 };
 
