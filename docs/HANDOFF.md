@@ -42,3 +42,9 @@ node tools/offline.mjs
 node --test tools/verify.mjs tests/shogi-master.test.mjs
 node tools/preview.mjs 4187 --lan 192.168.1.25
 ```
+
+## 補推與公開上架紀錄（2026-12-26）
+- **GitHub 儲存庫**：[peterkuo/shogi-master](https://github.com/peterkuo/shogi-master)（public，`main`）
+- **正式網址 / Pages**：[https://peterkuo.github.io/shogi-master/](https://peterkuo.github.io/shogi-master/)（`main` / `/` 已啟用）
+- **交付版本**：`v002`（程式提交 `e164fb94d070171cadbf3b198efdb365d32ba7b2`，純交接紀錄不升版）
+- **公開目錄佇列**：已投遞進 `webapp-kit` `directory-queue`，待全批補推完成後合批同步至 `webApps`。
