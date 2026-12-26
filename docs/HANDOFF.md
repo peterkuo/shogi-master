@@ -2,13 +2,35 @@
 
 > 家族共通規則與踩坑請見 [KNOWLEDGE-TWO-PLAYER.md](../../webapp-kit/docs/KNOWLEDGE-TWO-PLAYER.md) 與 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)；專案四層知識見 [KNOWLEDGE.md](./KNOWLEDGE.md)。
 
-## 目標與目前狀態（v003 · 依 REVIEW.md 完成 Top 3 與關鍵 Bug 修繕）
-- **版本**：`v003`（由 `v002` 升級；`offline.html` 已同步重建）。
+## 目標與目前狀態（v004 · 依 R106 全面體檢與修繕）
+- **版本**：`v004`（由 `v003` 升級；`offline.html` 已同步重建）。
 - **授權**：**GNU GPL-3.0-or-later**（專案例外：內建單執行緒 YaneuraOu NNUE KP256 WASM ＋ 內嵌 SuishoPetite 權重，免 `SharedArrayBuffer` / COOP / COEP，單檔 `offline.html` 完全離線運行）。
 - **遠端 GitHub / Pages**：`origin` 已連結 [peterkuo/shogi-master](https://github.com/peterkuo/shogi-master)（Pages：`https://peterkuo.github.io/shogi-master/`）。
 - **公開清單（`webApps`）**：本輪未修改。
 
-## v003 評審修繕摘要（依 `docs/REVIEW.md`）
+## v004 R106 全面體檢修繕摘要
+- **(1) 猜招防洩題＋兩段式提示（已補齊）**：
+  - 進入猜招（`studyGuessBtn`）自動暫停並隱藏 AI 評估箭頭與勝率、`cancelSearch()` 並鎖定 `#evalBtn`；退出猜招、點擊「從此步開打（`studyPlayFromHereBtn`）」或切換棋譜（`enterStudyGame`）自動恢復原評估狀態與運算。
+  - 猜招區新增「💡 提示」（`#studyHintBtn`）：第 1 下標示起點虛線圈（盤面棋子琥珀色虛線圈；打入題則於持駒台標示 `.is-hint-source` 虛線框），第 2 下顯示正解虛線箭頭（打入題標示落點虛線圈）。
+  - 新增純命中率統計列（`#studyGuessStats`）：僅「一次猜對且未使用提示」計入純命中，使用提示另計次（不灌水純命中率），並於 18 語系補齊 `studyHint` / `studyGuessStats`。
+- **(2) 內建歷史經典名局完整性核對（已核對並修繕）**：
+  - 4 套定跡開局與 5 題詰將棋（全數 `checkmate` 結局）通過 `ShogiEngine` 100% 合法步驗證，維持原樣。
+  - 3 題 `master` 名局片段（`bogin-breakthrough`、`onigoroshi-trap`、`habu-52-silver`）皆補標 `excerpt: true` 及多語「（精彩片段）／(Excerpt)／（ハイライト）」標示；並修正 `habu-52-silver` 原第 5 手送吃金將（`G*1b`）失誤為正確奪金著法 `4b3b`（`▲3二金`）。
+- **(3) 棋譜紀錄編號符合將棋慣例（原已符合＋補齊語系與說明）**：
+  - 棋譜紀錄（`#moveLog`）與 KIF 匯出原已採將棋傳統 1 起始逐「手」編號（`1.▲7六歩 2.△3四歩…`），與 `zh-TW`/`zh-CN`/`ja` 副標題一致；另補齊其餘 14 語系 `studyStep`／`studyGuess`／`studyGuessRight`／`studyGuessWrong` 在地化翻譯。
+- **(4) 引擎棋力宣稱誠實專業（已修繕 18 語系＋README）**：
+  - 清除 14 語系 `helpLevels` 殘留之舊版 Pure-JS 英文文案，全 18 語系與 `README.md` 統一改為誠實引擎規格與實際變因表述：Lv.1–Lv.5 承繼校準輕量 JS 引擎（零冷啟動）、Lv.6 與「◎ 評估」運行單執行緒 **YaneuraOu NNUE（SuishoPetite）** WASM（32 MB USI 置換表、關閉內建開局庫、Lv.6 限時 1.2s、評估 450/1200/2800 ms，實際棋力隨裝置單核效能與思考時間而異），無任何誇大 ELO 宣稱。
+- **(5) 首次預設難度改為新手友善 Lv.2（已修繕）**：
+  - `config.js` 與 `app.js` 預設難度由 `6`/`3` 調整為 `2`（Lv.2 輕鬆切磋），並保留 `localStorage` 記住使用者上次選擇。
+
+## 本輪（v004）驗證結果（全數 PASS）
+- `node tools/offline.mjs`：重建 `offline.html` 成功。
+- `node --test tools/verify.mjs tests/shogi-master.test.mjs`：**21/21 PASS**（含新增 R106 五大項自動化驗證）。
+- `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs shogi-master`：**0 error(s), 0 warn(s)**。
+- `node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs shogi-master`：**5/5 gates PASS**。
+- 無頭 Edge CDP 實機 E2E 驗證：預設 Lv.2 與重整記憶、`studyGuessMode` 鎖定評估防洩題與退出／接手／換局自動恢復、兩段式盤面與持駒打入提示、純命中率不灌水、`390×844` 手機零溢位、`file:///.../offline.html` 載入 `v004` 與預設 Lv.2 全數通過（0 runtime exception）。
+
+### v003 評審修繕摘要（歷史紀錄）
 - **Top 1（P2P 認輸／提和接線＋新局防誤拆房＋入玉同步）**：
   - 於狀態列新增 `#pvpActionsBtn` 接通 `#pvpDrawResignBar`（`#pvpBarDrawBtn` 送出 `req_draw`／本機雙人協議和局、`#pvpBarResignBtn` 採 3.5 秒二次點擊確認防誤觸並發送 `resign`、`#pvpBarCancelBtn` 關閉），並移除未使用的孤兒 `#pvpOppAssistBar`。
   - `#newGameDialog` 於 `local` 模式顯示「重開同機雙人局」（不再誤切回 AI），於 `online` 連線中或對局進行中顯示 `#newGameWarn` 醒目提醒，防止一鍵誤拆房或毀局。
@@ -45,14 +67,9 @@
   - 離線單檔 `file:///.../offline.html`：0 錯誤、40 枚棋子、`v002`、QR 正常渲染、乾淨正式網址。
 
 ## 注意事項與下一步
-- **單向同步提醒**：本輪 R2 修改直接做在 `shogi-master`；下次若由 `../shogi` 執行 `node tools/sync-ui.mjs`，**務必先將本輪變更合入 `../shogi`** 以免覆蓋。
-- **待實機項目**：實機 iOS Safari / Android Chrome 原生系統分享面板與觸控手感待遠端發布後抽檢。
-- **冷卻後補推與啟用 Pages**：
-```powershell
-Set-Location C:\projects\webApp\shogi-master
-gh repo create peterkuo/shogi-master --public --description "Offline Shogi Master powered by Grandmaster-strength YaneuraOu NNUE WebAssembly (GPL-3.0), MultiPV evaluation, classic study & Tsume-Shogi, endgame setup, and P2P multiplayer." --homepage "https://peterkuo.github.io/shogi-master/" --source . --remote origin --push
-gh api -X POST repos/peterkuo/shogi-master/pages -f "source[branch]=main" -f "source[path]=/"
-```
+- **單向同步提醒**：v002～v004 修改直接做在 `shogi-master`；下次若由 `../shogi` 執行 `node tools/sync-ui.mjs`，**務必先將相關變更合入 `../shogi`** 以免覆蓋。
+- **待使用者確認**：本輪 v004 工作區修改尚未 `git commit` 或推送 GitHub（待使用者確認「要不要 git & gh？」）。
+- **實機待測項目**：實機 iOS Safari / Android Chrome 原生系統分享面板與觸控手感待遠端發布後抽檢。
 
 ## 本機驗證與預覽指令
 ```powershell

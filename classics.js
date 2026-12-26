@@ -49,36 +49,39 @@ const ShogiClassics = (() => {
       moves: ['7g7f', '3c3d', '5g5f', '8c8d', '5f5e', '8d8e', '2h5h', '6a5b', '5i4h', '5a4b', '4h3h', '4b3b', '3h2h', '7a6b', '3i3h', '3a4b', '6i5i', '8e8f', '8g8f', '8b8f']
     },
 
-    // --- Master Motifs (名局與實戰戰術) ---
+    // --- Master Motifs & Excerpts (名局精彩片段與手筋) ---
     {
       id: 'bogin-breakthrough',
       cat: 'master',
+      excerpt: true,
       year: 'Classic',
-      title: { 'zh-TW': '原始棒銀・2 筋破陣', 'zh-CN': '原始棒银・2 筋破阵', ja: '原始棒銀の突破', en: 'Climbing Silver Breakthrough' },
+      title: { 'zh-TW': '原始棒銀・2 筋破陣（精彩片段）', 'zh-CN': '原始棒银・2 筋破阵（精彩片段）', ja: '原始棒銀の突破（ハイライト）', en: 'Climbing Silver Breakthrough (Excerpt)' },
       players: { 'zh-TW': '飛銀協力直線強攻', 'zh-CN': '飞银协力直线强攻', ja: '飛車と銀の連携', en: 'Rook & Silver File Assault' },
-      desc: { 'zh-TW': '右銀沿 2 筋一路前衝至 2 五，配合飛車強行突破對手角頭。', 'zh-CN': '右银沿 2 筋一路前冲至 2 五，配合飞车强行突破对手角头。', ja: '右銀を2筋に繰り出し、飛車と協力して相手の角頭を突破する明快な攻め。', en: 'Marching the right Silver straight up file 2 with Rook support to crush the Bishop head.' },
+      desc: { 'zh-TW': '右銀沿 2 筋一路前衝至 2 五，配合飛車強行突破對手角頭（手筋精彩片段）。', 'zh-CN': '右银沿 2 筋一路前冲至 2 五，配合飞车强行突破对手角头（手筋精彩片段）。', ja: '右銀を2筋に繰り出し、飛車と協力して相手の角頭を突破する明快な攻めのハイライト。', en: 'Tactical excerpt: marching the right Silver straight up file 2 with Rook support to crush the Bishop head.' },
       sfen: INITIAL_SFEN,
       moves: ['2g2f', '8c8d', '2f2e', '8d8e', '7g7f', '3c3d', '8h7g', '7a6b', '3i3h', '4a3b', '3h2g', '5c5d', '2g2f', '6b5c', '2f1e', '5a4b', '2e2d', '2c2d', '1e2d', '2b3c', '2d2c+']
     },
     {
       id: 'onigoroshi-trap',
       cat: 'master',
+      excerpt: true,
       year: 'Classic',
-      title: { 'zh-TW': '鬼殺し・奇襲桂馬突擊', 'zh-CN': '鬼杀・奇袭桂马突击', ja: '鬼殺し戦法', en: 'Onigoroshi (Demon Slayer)' },
+      title: { 'zh-TW': '鬼殺し・奇襲桂馬突擊（精彩片段）', 'zh-CN': '鬼杀・奇袭桂马突击（精彩片段）', ja: '鬼殺し戦法（ハイライト）', en: 'Onigoroshi (Demon Slayer) (Excerpt)' },
       players: { 'zh-TW': '著名奇襲陷阱', 'zh-CN': '著名奇袭陷阱', ja: '豪快な奇襲戦法', en: 'Famous Ambush Opening' },
-      desc: { 'zh-TW': '先手 7 五步後早早跳 7 七桂，再衝 6 五桂與角飛連動，一擊打穿敵陣。', 'zh-CN': '先手 7 五步后早早跳 7 七桂，再冲 6 五桂与角飞联动，一击打穿敌阵。', ja: '▲7五歩から▲7七桂と跳ね、一気に6五桂を狙う豪快な奇襲戦法。', en: 'An aggressive surprise attack leaping the left Knight early to 7g and 6e.' },
+      desc: { 'zh-TW': '先手 7 五步後早早跳 7 七桂，再衝 6 五桂與角飛連動，一擊打穿敵陣（奇襲精彩片段）。', 'zh-CN': '先手 7 五步后早早跳 7 七桂，再冲 6 五桂与角飞联动，一击打穿敌阵（奇袭精彩片段）。', ja: '▲7五歩から▲7七桂と跳ね、一気に6五桂を狙う豪快な奇襲戦法のハイライト。', en: 'Tactical excerpt: an aggressive surprise attack leaping the left Knight early to 7g and 6e.' },
       sfen: INITIAL_SFEN,
       moves: ['7g7f', '3c3d', '7f7e', '8c8d', '8i7g', '8d8e', '7g6e', '8e8f', '8g8f', '8b8f', '6e5c+', '6a5b', '8h2b+', '3a2b', '5c6c']
     },
     {
       id: 'habu-52-silver',
       cat: 'master',
+      excerpt: true,
       year: '1989',
-      title: { 'zh-TW': '名手賞析：▲5二銀（羽生流妙手型）', 'zh-CN': '名手赏析：▲5二银（羽生流妙手型）', ja: '妙手鑑賞：▲5二銀型', en: 'Master Motif: The 5-2 Silver Drop' },
-      players: { 'zh-TW': '羽生善治 名局構想', 'zh-CN': '羽生善治 名局构想', ja: '羽生善治流の決め手', en: 'Inspired by Yoshiharu Habu' },
-      desc: { 'zh-TW': '在對方玉側打入看似送吃的銀將（▲5二銀），鎖死退路並形成必殺圍網。', 'zh-CN': '在对方玉侧打入看似送吃的银将（▲5二银），锁死退路并形成必杀围网。', ja: '玉の横に銀を打ち込む鋭い寄せの手筋。', en: 'A devastating Silver drop beside the enemy King that seals escape squares and sets up mate.' },
+      title: { 'zh-TW': '名手賞析：▲5二銀 羽生流妙手型（精彩片段）', 'zh-CN': '名手赏析：▲5二银 羽生流妙手型（精彩片段）', ja: '妙手鑑賞：▲5二銀 羽生流型（ハイライト）', en: 'Master Motif: The 5-2 Silver Drop (Excerpt)' },
+      players: { 'zh-TW': '羽生善治 名局構想', 'zh-CN': '羽生善治 名局构想', ja: '羽生善治流の寄せ構想', en: 'Inspired by Yoshiharu Habu' },
+      desc: { 'zh-TW': '在對方玉側打入看似送吃的銀將（▲5二銀），鎖死退路並奪取守將金將（殘局構想精彩片段）。', 'zh-CN': '在对方玉侧打入看似送吃的银将（▲5二银），锁死退路并夺取守将金将（残局构想精彩片段）。', ja: '玉の横に銀を打ち込み、退路を封じて守り金を奪う鋭い寄せのハイライト。', en: 'Endgame motif excerpt: dropping a Silver beside the enemy King to seal escape squares and capture the defending Gold.' },
       sfen: '3g1k1nl/3r2g2/4ppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b S2G 1',
-      moves: ['S*5b', '4a3a', 'G*4b', '3a2b', 'G*1b']
+      moves: ['S*5b', '4a3a', 'G*4b', '3a2b', '4b3b']
     },
 
     // --- Tsume-Shogi Puzzles (詰將棋) ---

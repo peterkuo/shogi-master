@@ -216,7 +216,7 @@ button:active:not(:disabled) {
 }
 
 #update[hidden] { display: none; }
-.pvp-banner[hidden], .copy-fallback[hidden], .study-bar[hidden], .setup-bar[hidden], .pvp-active-info[hidden], #shareRoomRow[hidden], .error-rescue[hidden], .inline-warn[hidden], .eval-mini-sel[hidden] {
+.pvp-banner[hidden], .copy-fallback[hidden], .study-bar[hidden], .setup-bar[hidden], .pvp-active-info[hidden], #shareRoomRow[hidden], .error-rescue[hidden], .inline-warn[hidden], .eval-mini-sel[hidden], #studyHintBtn[hidden], .study-guess-stats[hidden] {
   display: none;
 }
 
@@ -329,6 +329,12 @@ button:active:not(:disabled) {
   color: var(--accent-ink);
   border-color: var(--accent);
   box-shadow: 0 0 0 2px rgba(56, 87, 74, 0.3);
+}
+
+.hand-btn.is-hint-source {
+  outline: 2.5px dashed #c26d00;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 2px rgba(194, 109, 0, 0.25);
 }
 
 .hand-btn:disabled {
@@ -465,6 +471,13 @@ button:active:not(:disabled) {
   margin: 0;
   font-size: 0.86rem;
   color: var(--muted);
+}
+
+.study-guess-stats {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .study-controls, .setup-actions, .setup-toggles {

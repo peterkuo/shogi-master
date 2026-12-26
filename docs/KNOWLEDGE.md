@@ -5,8 +5,7 @@
 
 ## ⚠️ 待裁決衝突／待確認是否過時
 
-- 單向同步提醒：R2 規範升級與 UI 打磨直接改於 `shogi-master`（v002）；日後若由 `../shogi` 執行 `tools/sync-ui.mjs`，須先將本輪 R053 分享、錯誤逃生列、Design Tokens 與 `locales.js` 鍵合入 `../shogi` 以免覆蓋。
-- GitHub 建庫冷卻：`origin` 遠端尚未建立（`remote_pending`），待建庫與啟用 Pages 後補推 `main` 並同步 `webApps` 公開清單。
+- 單向同步提醒：v002～v004 改動直接做於 `shogi-master`；日後若由 `../shogi` 執行 `tools/sync-ui.mjs`，須先將 R053 分享、錯誤逃生列、Design Tokens、v003 評審修繕及 v004 R106 猜招提示／語系補齊合入 `../shogi` 以免覆蓋。
 
 ## 🎯 第一層：願景、憲法與真人原話（神聖不可動區）
 
@@ -31,10 +30,13 @@
 ## ⭐ 第三層：核心決策與踩坑解法
 
 ### 關鍵決策
+- 2026-12-26｜`v004` R106 五項體檢修繕｜猜招防洩題（鎖定 `#evalBtn`、隱藏箭頭與勝率，退出／從此開打／換局自動恢復）＋兩段式提示（盤面虛線圈／持駒 `.is-hint-source` → 正解虛線箭頭／落點圈，使用提示另計次不灌水純命中率）；`classics.js` 3 題 `master` 片段明標「精彩片段」並修正 `habu-52-silver` 末手 `G*1b`→`4b3b`；全 18 語系 `helpLevels` 移除舊 Pure-JS 殘留改為誠實 YaneuraOu NNUE 規格；首次預設難度改為 `Lv.2`（`config.js` 與 `app.js`）。
 - 2026-12-25｜`v002` R2 規範升級｜補齊共用 Design Tokens（`--line`、`--tap-min: 44px`）、`:focus-visible`、`prefers-reduced-motion`、Open Graph、`schemaVersion: 1`、全域錯誤逃生出口、`?`/`Esc`/`Ctrl/⌘+S` 快捷鍵、木駒陰影與 `tabular-nums`、GitHub Actions CI（`verify.yml` + `tools/smoke.mjs`）。
 - 2026-12-25｜修正 `xiangqi-master` 殘留｜`tools/history.mjs`（檔名、儲存隔離前綴、`downloadOffline`、`.help-footer`）與 `site.js`（`window.shogiCanApplyUpdate`）均已修正，並完成 `v001` 歷史封存（`history/v001.html`）。
 
 ### 踩坑與解法
+- 2026-12-26｜將棋打入著法的兩段式猜招提示｜不同於西洋棋皆有盤面起訖格，將棋含持駒「打入（`move.drop`）」著法；第 1 下提示須針對打入棋種改於持駒台對應 `.hand-btn` 加 `.is-hint-source` 虛線框，第 2 下再於盤面落點繪製虛線圈。
+- 2026-12-26｜18 語系同步漏網｜`locales.js` 中 `ko`～`th` 14 語系的 `helpLevels` 曾殘留母版 Pure-JS 英文文案；改版引擎說明時須以腳本一次掃描全 18 語系並寫入自動化斷言防止殘留。
 - 2026-12-25｜單執行緒 YaneuraOu USI 輸出相黏｜`yaneuraou.k-p.wasm` 偶爾輸出 `usiokusiokinfo ...`，`ai.js` 一律以 `includes` / `indexOf` 解析，禁用 `startsWith`。
 - 2026-12-25｜`tools/verify.mjs` 檢查 `history.mjs` 前綴｜修正 `archive:xiangqi-master:` 為 `archive:shogi-master:` 後，兩端與 `history/v001.html` 隔離一致。
 - 2026-12-25｜對比度修補｜`.komadai-empty`（`#6b5434`→`#44321a`）與 `--muted`（`#6b665c`→`#5c574d`）調深以穩過 WCAG AA。
