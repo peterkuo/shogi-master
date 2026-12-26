@@ -984,8 +984,12 @@ const ShogiEngine = (() => {
     const text = rawText.trim();
 
     // 1. Check for SFEN (+ optional "moves ...")
+    // If pasted text contains both a snapshot SFEN header and a full KIF/CSA move list (e.g. from #ioExportArea),
+    // prefer parsing the full KIF/CSA move list instead of returning a 0-move snapshot.
+    const hasKifMoves = /(?:[▲△☗☖]|\b\d+\s+)(?:同[\s　]*|[1-9１-９][一二三四五六七八九1-9])(?:成香|成桂|成銀|[歩香桂銀金角飛玉王と杏圭全馬龍竜])/.test(text);
+    const hasCsaMoves = /^[+-]\d{4}[A-Z]{2}$/m.test(text);
     const sfenMatch = text.match(/(?:sfen\s+)?([1-9plnsgbrkPLNSGBRK+\/]+(?:\s+[bw]\s+(?:-|[0-9plnsgbrkPLNSGBRK]+)(?:\s+\d+)?))(?:\s+moves\s+([0-9a-iPLNSGBR*+\s]+))?/);
-    if (sfenMatch && sfenMatch[1].split('/').length === 9) {
+    if (sfenMatch && sfenMatch[1].split('/').length === 9 && (sfenMatch[2] || (!hasKifMoves && !hasCsaMoves))) {
       try {
         const initialSfen = sfenMatch[1].trim().split(/\s+/).length === 3
           ? sfenMatch[1].trim() + ' 1'

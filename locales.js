@@ -183,7 +183,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "Something unexpected happened. Your game can be restored.",
     "errorResetBtn": "Reset data",
-    "errorReloadBtn": "Reload"
+    "errorReloadBtn": "Reload",
+    "menuLanguage": "Language",
+    "pvpDrawResignBtn": "Draw / Resign",
+    "pvpResignConfirm": "Tap again to resign",
+    "newLocalRestart": "Restart Local 2P",
+    "newGameLeaveOnlineWarn": "Starting a new game will leave the current P2P room.",
+    "newGameInProgressWarn": "Current game is in progress. Starting a new game will reset it.",
+    "studyMovesCount": "{n} moves"
   },
   "zh-TW": {
     "appTitle": "將棋大師",
@@ -367,7 +374,14 @@ const messages = {
     "otherApps": "更多 TaiOne 小工具",
     "errorRescueMsg": "發生未預期錯誤，可重設資料或重新載入以恢復。",
     "errorResetBtn": "重設設定",
-    "errorReloadBtn": "重新載入"
+    "errorReloadBtn": "重新載入",
+    "menuLanguage": "顯示語言",
+    "pvpDrawResignBtn": "提和／認輸",
+    "pvpResignConfirm": "再按一次確認認輸",
+    "newLocalRestart": "重開同機雙人局",
+    "newGameLeaveOnlineWarn": "開新一局將會離開目前的 P2P 連線房間。",
+    "newGameInProgressWarn": "目前對局尚未結束，開新一局將清空當前進度。",
+    "studyMovesCount": "{n} 手"
   },
   "zh-CN": {
     "appTitle": "将棋大师",
@@ -551,7 +565,14 @@ const messages = {
     "otherApps": "更多 TaiOne 小工具",
     "errorRescueMsg": "发生未预期错误，可重设数据或重新载入以恢复。",
     "errorResetBtn": "重设设置",
-    "errorReloadBtn": "重新载入"
+    "errorReloadBtn": "重新载入",
+    "menuLanguage": "显示语言",
+    "pvpDrawResignBtn": "提和／认输",
+    "pvpResignConfirm": "再按一次确认认输",
+    "newLocalRestart": "重开同机双人局",
+    "newGameLeaveOnlineWarn": "开新一局将会离开当前的 P2P 联机房间。",
+    "newGameInProgressWarn": "当前对局尚未结束，开新一局将清空进度。",
+    "studyMovesCount": "{n} 手"
   },
   "ja": {
     "appTitle": "将棋マスター",
@@ -735,7 +756,14 @@ const messages = {
     "otherApps": "他の TaiOne アプリ",
     "errorRescueMsg": "予期しないエラーが発生しました。データをリセットするか再読み込みできます。",
     "errorResetBtn": "設定をリセット",
-    "errorReloadBtn": "再読み込み"
+    "errorReloadBtn": "再読み込み",
+    "menuLanguage": "言語",
+    "pvpDrawResignBtn": "持将棋・投了",
+    "pvpResignConfirm": "もう一度押して投了",
+    "newLocalRestart": "二人対局を最初から",
+    "newGameLeaveOnlineWarn": "新規対局を始めると現在のP2Pルームから退出します。",
+    "newGameInProgressWarn": "対局中です。新規対局を始めると現在の局面はリセットされます。",
+    "studyMovesCount": "{n}手"
   },
   "ko": {
     "appTitle": "쇼기 마스터",
@@ -919,7 +947,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "예기치 않은 오류가 발생했습니다. 데이터를 초기화하거나 다시 불러올 수 있습니다.",
     "errorResetBtn": "설정 초기화",
-    "errorReloadBtn": "다시 불러오기"
+    "errorReloadBtn": "다시 불러오기",
+    "menuLanguage": "언어",
+    "pvpDrawResignBtn": "무승부 / 기권",
+    "pvpResignConfirm": "다시 눌러 기권 확인",
+    "newLocalRestart": "로컬 2인 다시 시작",
+    "newGameLeaveOnlineWarn": "새 게임을 시작하면 현재 P2P 방에서 나가게 됩니다.",
+    "newGameInProgressWarn": "진행 중인 대국이 있습니다. 새 게임을 시작하면 초기화됩니다.",
+    "studyMovesCount": "{n}수"
   },
   "es": {
     "appTitle": "Maestro de Shogi",
@@ -1103,7 +1138,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "Ocurrió un error inesperado. Puedes restaurar la partida.",
     "errorResetBtn": "Restablecer datos",
-    "errorReloadBtn": "Recargar"
+    "errorReloadBtn": "Recargar",
+    "menuLanguage": "Idioma",
+    "pvpDrawResignBtn": "Tablas / Rendirse",
+    "pvpResignConfirm": "Pulsa de nuevo para rendirte",
+    "newLocalRestart": "Reiniciar 2J local",
+    "newGameLeaveOnlineWarn": "Iniciar una nueva partida saldrá de la sala P2P actual.",
+    "newGameInProgressWarn": "Hay una partida en curso. Se reiniciará el progreso.",
+    "studyMovesCount": "{n} jugadas"
   },
   "pt": {
     "appTitle": "Mestre de Shogi",
@@ -1287,7 +1329,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "Ocorreu um erro inesperado. Você pode restaurar o jogo.",
     "errorResetBtn": "Redefinir dados",
-    "errorReloadBtn": "Recarregar"
+    "errorReloadBtn": "Recarregar",
+    "menuLanguage": "Idioma",
+    "pvpDrawResignBtn": "Empate / Desistir",
+    "pvpResignConfirm": "Toque novamente para desistir",
+    "newLocalRestart": "Reiniciar 2J local",
+    "newGameLeaveOnlineWarn": "Iniciar novo jogo sairá da sala P2P atual.",
+    "newGameInProgressWarn": "Partida em andamento. Iniciar novo jogo irá reiniciá-la.",
+    "studyMovesCount": "{n} lances"
   },
   "fr": {
     "appTitle": "Maître de Shogi",
@@ -1471,7 +1520,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "Une erreur inattendue est survenue. Vous pouvez restaurer la partie.",
     "errorResetBtn": "Réinitialiser",
-    "errorReloadBtn": "Recharger"
+    "errorReloadBtn": "Recharger",
+    "menuLanguage": "Langue",
+    "pvpDrawResignBtn": "Nulle / Abandon",
+    "pvpResignConfirm": "Appuyez encore pour abandonner",
+    "newLocalRestart": "Relancer 2J local",
+    "newGameLeaveOnlineWarn": "Nouvelle partie : vous quitterez le salon P2P actuel.",
+    "newGameInProgressWarn": "Une partie est en cours et sera réinitialisée.",
+    "studyMovesCount": "{n} coups"
   },
   "de": {
     "appTitle": "Shogi Meister",
@@ -1655,7 +1711,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "Ein unerwarteter Fehler ist aufgetreten. Du kannst das Spiel wiederherstellen.",
     "errorResetBtn": "Zurücksetzen",
-    "errorReloadBtn": "Neu laden"
+    "errorReloadBtn": "Neu laden",
+    "menuLanguage": "Sprache",
+    "pvpDrawResignBtn": "Remis / Aufgeben",
+    "pvpResignConfirm": "Erneut tippen zum Aufgeben",
+    "newLocalRestart": "Lokal 2P neu starten",
+    "newGameLeaveOnlineWarn": "Ein neues Spiel verlässt den aktuellen P2P-Raum.",
+    "newGameInProgressWarn": "Laufende Partie wird zurückgesetzt.",
+    "studyMovesCount": "{n} Züge"
   },
   "it": {
     "appTitle": "Maestro di Shogi",
@@ -1839,7 +1902,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "Si è verificato un errore imprevisto. Puoi ripristinare la partita.",
     "errorResetBtn": "Reimposta dati",
-    "errorReloadBtn": "Ricarica"
+    "errorReloadBtn": "Ricarica",
+    "menuLanguage": "Lingua",
+    "pvpDrawResignBtn": "Patta / Abbandona",
+    "pvpResignConfirm": "Tocca di nuovo per abbandonare",
+    "newLocalRestart": "Riavvia 2G locale",
+    "newGameLeaveOnlineWarn": "Una nuova partita ti farà uscire dalla stanza P2P.",
+    "newGameInProgressWarn": "Partita in corso: verrà azzerata.",
+    "studyMovesCount": "{n} mosse"
   },
   "ru": {
     "appTitle": "Мастер сёги",
@@ -2023,7 +2093,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "Произошла непредвиденная ошибка. Вы можете восстановить игру.",
     "errorResetBtn": "Сбросить данные",
-    "errorReloadBtn": "Перезагрузить"
+    "errorReloadBtn": "Перезагрузить",
+    "menuLanguage": "Язык",
+    "pvpDrawResignBtn": "Ничья / Сдаться",
+    "pvpResignConfirm": "Нажмите ещё раз, чтобы сдаться",
+    "newLocalRestart": "Перезапустить 2P локально",
+    "newGameLeaveOnlineWarn": "Новая партия закроет текущую P2P-комнату.",
+    "newGameInProgressWarn": "Текущая партия не завершена и будет сброшена.",
+    "studyMovesCount": "{n} ход."
   },
   "tr": {
     "appTitle": "Şogi Ustası",
@@ -2207,7 +2284,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "Beklenmeyen bir hata oluştu. Oyunu geri yükleyebilirsiniz.",
     "errorResetBtn": "Verileri sıfırla",
-    "errorReloadBtn": "Yeniden yükle"
+    "errorReloadBtn": "Yeniden yükle",
+    "menuLanguage": "Dil",
+    "pvpDrawResignBtn": "Beraberlik / Teslim",
+    "pvpResignConfirm": "Teslim için tekrar dokun",
+    "newLocalRestart": "Yerel 2K yeniden başlat",
+    "newGameLeaveOnlineWarn": "Yeni oyun mevcut P2P odasından çıkacaktır.",
+    "newGameInProgressWarn": "Devam eden oyun sıfırlanacaktır.",
+    "studyMovesCount": "{n} hamle"
   },
   "ar": {
     "appTitle": "أستاذ الشوغي",
@@ -2391,7 +2475,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "حدث خطأ غير متوقع. يمكنك استعادة اللعبة.",
     "errorResetBtn": "إعادة ضبط البيانات",
-    "errorReloadBtn": "إعادة التحميل"
+    "errorReloadBtn": "إعادة التحميل",
+    "menuLanguage": "اللغة",
+    "pvpDrawResignBtn": "تعادل / استسلام",
+    "pvpResignConfirm": "اضغط مجدداً لتأكيد الاستسلام",
+    "newLocalRestart": "إعادة لعبة لاعبين محلية",
+    "newGameLeaveOnlineWarn": "بدء لعبة جديدة سيغادر غرفة P2P الحالية.",
+    "newGameInProgressWarn": "اللعبة الحالية قيد التقدم وسيتم إعادة ضبطها.",
+    "studyMovesCount": "{n} نقلة"
   },
   "hi": {
     "appTitle": "शोगी मास्टर",
@@ -2575,7 +2666,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "एक अप्रत्याशित त्रुटि हुई। आप गेम को पुनर्स्थापित कर सकते हैं।",
     "errorResetBtn": "डेटा रीसेट करें",
-    "errorReloadBtn": "पुनः लोड करें"
+    "errorReloadBtn": "पुनः लोड करें",
+    "menuLanguage": "भाषा",
+    "pvpDrawResignBtn": "ड्रॉ / हार मानें",
+    "pvpResignConfirm": "हार मानने के लिए फिर दबाएँ",
+    "newLocalRestart": "लोकल 2P फिर शुरू करें",
+    "newGameLeaveOnlineWarn": "नया खेल शुरू करने से वर्तमान P2P रूम बंद हो जाएगा।",
+    "newGameInProgressWarn": "वर्तमान खेल जारी है और रीसेट हो जाएगा।",
+    "studyMovesCount": "{n} चालें"
   },
   "bn": {
     "appTitle": "শোগি মাস্টার",
@@ -2759,7 +2857,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "একটি অপ্রত্যাशিত ত্রুটি ঘটেছে। আপনি গেমটি পুনরুদ্ধার করতে পারেন।",
     "errorResetBtn": "ডেটা রিসেট করুন",
-    "errorReloadBtn": "রিলোড করুন"
+    "errorReloadBtn": "রিলোড করুন",
+    "menuLanguage": "ভাষা",
+    "pvpDrawResignBtn": "ড্র / হার মানুন",
+    "pvpResignConfirm": "হার মানতে আবার চাপুন",
+    "newLocalRestart": "লোকাল 2P পুনরায় শুরু",
+    "newGameLeaveOnlineWarn": "নতুন খেলা শুরু করলে বর্তমান P2P রুম থেকে বেরিয়ে যাবেন।",
+    "newGameInProgressWarn": "চলমান খেলাটি রিসেট হয়ে যাবে।",
+    "studyMovesCount": "{n} চাল"
   },
   "id": {
     "appTitle": "Master Shogi",
@@ -2943,7 +3048,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "Terjadi kesalahan tak terduga. Permainan dapat dipulihkan.",
     "errorResetBtn": "Reset data",
-    "errorReloadBtn": "Muat ulang"
+    "errorReloadBtn": "Muat ulang",
+    "menuLanguage": "Bahasa",
+    "pvpDrawResignBtn": "Seri / Menyerah",
+    "pvpResignConfirm": "Ketuk lagi untuk menyerah",
+    "newLocalRestart": "Ulangi 2P Lokal",
+    "newGameLeaveOnlineWarn": "Permainan baru akan keluar dari ruang P2P saat ini.",
+    "newGameInProgressWarn": "Permainan sedang berlangsung dan akan direset.",
+    "studyMovesCount": "{n} langkah"
   },
   "vi": {
     "appTitle": "Cờ Shogi Đại Sư",
@@ -3127,7 +3239,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "Đã xảy ra lỗi ngoài ý muốn. Bạn có thể khôi phục ván cờ.",
     "errorResetBtn": "Đặt lại dữ liệu",
-    "errorReloadBtn": "Tải lại"
+    "errorReloadBtn": "Tải lại",
+    "menuLanguage": "Ngôn ngữ",
+    "pvpDrawResignBtn": "Hòa / Đầu hàng",
+    "pvpResignConfirm": "Chạm lại để đầu hàng",
+    "newLocalRestart": "Chơi lại 2 người cùng máy",
+    "newGameLeaveOnlineWarn": "Ván mới sẽ rời khỏi phòng P2P hiện tại.",
+    "newGameInProgressWarn": "Ván đấu đang diễn ra sẽ bị đặt lại.",
+    "studyMovesCount": "{n} nước"
   },
   "th": {
     "appTitle": "เซียนโชงิ",
@@ -3311,7 +3430,14 @@ const messages = {
     "otherApps": "More TaiOne Apps",
     "errorRescueMsg": "เกิดข้อผิดพลาดที่ไม่คาดคิด คุณสามารถกู้คืนเกมได้",
     "errorResetBtn": "รีเซ็ตข้อมูล",
-    "errorReloadBtn": "โหลดใหม่"
+    "errorReloadBtn": "โหลดใหม่",
+    "menuLanguage": "ภาษา",
+    "pvpDrawResignBtn": "เสมอ / ยอมแพ้",
+    "pvpResignConfirm": "แตะอีกครั้งเพื่อยืนยันยอมแพ้",
+    "newLocalRestart": "เริ่มเกม 2 คนใหม่",
+    "newGameLeaveOnlineWarn": "การเริ่มเกมใหม่จะออกจากห้อง P2P ปัจจุบัน",
+    "newGameInProgressWarn": "เกมปัจจุบันยังไม่จบและจะถูกรีเซ็ต",
+    "studyMovesCount": "{n} ตา"
   }
 };
 

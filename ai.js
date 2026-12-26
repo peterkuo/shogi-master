@@ -91,6 +91,22 @@ const ShogiAI = (() => {
 
   let backendPromise = null;
   let queue = Promise.resolve();
+  let activeSearch = null;
+
+  function cancelSearch() {
+    if (activeSearch && !activeSearch.stopped) {
+      activeSearch.stopped = true;
+      try { activeSearch.backend.send('stop'); } catch {}
+    }
+  }
+
+  function buildPositionCmd(state, opts) {
+    if (opts && typeof opts.initialSfen === 'string' && Array.isArray(opts.movesUsi) && opts.movesUsi.length > 0) {
+      const base = opts.initialSfen === E.INITIAL_SFEN ? 'startpos' : `sfen ${opts.initialSfen}`;
+      return `position ${base} moves ${opts.movesUsi.join(' ')}`;
+    }
+    return `position sfen ${E.toSfen(state)}`;
+  }
 
   function createBrowserBackend() {
     return (async () => {
@@ -190,27 +206,31 @@ const ShogiAI = (() => {
     return backendPromise;
   }
 
-  function runUsiSearch(sfen, { timeMs = 800, multiPv = 1, onInfo = null }) {
+  function runUsiSearch(positionCmd, { timeMs = 800, multiPv = 1, onInfo = null }) {
+    cancelSearch();
     const task = queue.then(async () => {
       const backend = await getBackend();
       return new Promise(resolve => {
         const pvMap = new Map();
         let bestmove = null;
+        const searchState = { backend, stopped: false };
+        activeSearch = searchState;
         const off = backend.onLine(line => {
           const info = parseUsiInfo(line);
           if (info) {
             pvMap.set(info.multipv, info);
-            if (onInfo) onInfo(pvMap);
+            if (onInfo && !searchState.stopped) onInfo(pvMap);
           }
           const bmIdx = line.indexOf('bestmove ');
           if (bmIdx >= 0) {
             bestmove = line.slice(bmIdx + 9).trim().split(/\s+/)[0];
             off();
+            if (activeSearch === searchState) activeSearch = null;
             resolve({ bestmove, pvMap });
           }
         });
         backend.send(`setoption name MultiPV value ${multiPv}`);
-        backend.send(`position sfen ${sfen}`);
+        backend.send(positionCmd);
         backend.send(`go movetime ${Math.max(100, timeMs)}`);
       });
     });
@@ -231,7 +251,8 @@ const ShogiAI = (() => {
     if (m1) return m1;
 
     try {
-      const { bestmove } = await runUsiSearch(E.toSfen(state), { timeMs: LEVELS[6].timeMs, multiPv: 1 });
+      const posCmd = buildPositionCmd(state, opts);
+      const { bestmove } = await runUsiSearch(posCmd, { timeMs: LEVELS[6].timeMs, multiPv: 1 });
       const parsed = bestmove ? E.usiToMove(state, bestmove) : null;
       if (parsed) return parsed;
     } catch {}
@@ -242,6 +263,18 @@ const ShogiAI = (() => {
     const oppLevel = opts.opponentLevel || 6;
     const selfLevel = opts.selfLevel || 6;
     if (state.winner) return LiteAI.evaluatePosition(state, opts);
+
+    // Honor P2P assist cap <= 5 (or explicit LiteAI request) instead of running full NNUE
+    if (opts.useLite || (opts.assistCap && Number(opts.assistCap) <= 5)) {
+      const capLv = Math.max(1, Math.min(5, Number(opts.assistCap || selfLevel) || 3));
+      const liteOpts = {
+        ...opts,
+        selfLevel: capLv,
+        maxDepth: opts.maxDepth || Math.min(4, capLv),
+        timeMs: Math.min(opts.timeMs || 450, 700)
+      };
+      return LiteAI.evaluatePosition(state, liteOpts);
+    }
 
     const prof = EVAL_PROFILES[opts.profile] || EVAL_PROFILES.fast;
     const timeMs = opts.timeMs || prof.timeMs;
@@ -272,7 +305,8 @@ const ShogiAI = (() => {
     }
 
     try {
-      const { pvMap } = await runUsiSearch(E.toSfen(state), {
+      const posCmd = buildPositionCmd(state, opts);
+      const { pvMap } = await runUsiSearch(posCmd, {
         timeMs,
         multiPv: 3,
         onInfo: map => {
@@ -290,6 +324,7 @@ const ShogiAI = (() => {
     LEVELS,
     EVAL_PROFILES,
     scoreToWinPct,
+    cancelSearch,
     chooseMove: (st, lv, opts) => LiteAI.chooseMove(st, lv, opts),
     chooseMoveAsync,
     evaluatePosition: (st, opts) => LiteAI.evaluatePosition(st, opts),

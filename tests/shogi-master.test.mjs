@@ -34,4 +34,22 @@ test('Shogi Master: L1-L5 LiteAI, L6 YaneuraOu NNUE WASM & MultiPV Evaluate', as
   const mateSt = E.fromSfen('4k4/9/4P4/9/9/9/9/9/4K4 b G 1');
   const mm = await AI.chooseMoveAsync(mateSt, 6);
   assert.equal(E.applyMove(mateSt, mm).reason, 'checkmate');
+
+  // 5. P2P assistCap <= 5 honors LiteAI cap instead of running full NNUE
+  const evCap1 = await AI.evaluatePositionAsync(s0, { assistCap: 1, maxDepth: 2, opponentLevel: 6 });
+  assert.ok(evCap1.depth <= 3, `assistCap 1 should use LiteAI shallow depth, got ${evCap1.depth}`);
+
+  // 6. Move history passed to YaneuraOu returns legal move
+  const m76 = E.usiToMove(s0, '7g7f');
+  const s1 = E.applyMove(s0, m76);
+  const mHist = await AI.chooseMoveAsync(s1, 6, { initialSfen: E.INITIAL_SFEN, movesUsi: ['7g7f'] });
+  assert.ok(mHist && E.applyMove(s1, mHist), 'L6 with move history must return legal move');
+
+  // 7. parseRecord prefers full KIF moves when combined with a snapshot SFEN header (as in #ioExportArea)
+  const m34 = E.usiToMove(s1, '3c3d');
+  const s2 = E.applyMove(s1, m34);
+  const combined = E.toSfen(s2) + '\n\n' + E.exportKif(E.INITIAL_SFEN, [m76, m34]);
+  const parsed = E.parseRecord(combined);
+  assert.equal(parsed.ok, true, 'combined SFEN+KIF should parse');
+  assert.equal(parsed.moves.length, 2, `expected 2 KIF moves, got ${parsed.moves.length}`);
 });

@@ -202,7 +202,7 @@ button:active:not(:disabled) {
 }
 
 /* Banners */
-.pvp-banner, .pvp-opp-assist {
+.pvp-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -216,7 +216,7 @@ button:active:not(:disabled) {
 }
 
 #update[hidden] { display: none; }
-.pvp-banner[hidden], .pvp-opp-assist[hidden], .copy-fallback[hidden], .study-bar[hidden], .setup-bar[hidden], .pvp-active-info[hidden], #shareRoomRow[hidden], .error-rescue[hidden] {
+.pvp-banner[hidden], .copy-fallback[hidden], .study-bar[hidden], .setup-bar[hidden], .pvp-active-info[hidden], #shareRoomRow[hidden], .error-rescue[hidden], .inline-warn[hidden], .eval-mini-sel[hidden] {
   display: none;
 }
 
@@ -288,6 +288,10 @@ button:active:not(:disabled) {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 1px 3px rgba(44, 42, 38, 0.08);
 }
 
+.komadai.is-face-top {
+  transform: rotate(180deg);
+}
+
 .komadai-label {
   font-size: 0.78rem;
   font-weight: 700;
@@ -342,22 +346,23 @@ button:active:not(:disabled) {
 .hand-setup-ctrl {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  background: rgba(255, 255, 255, 0.55);
-  border-radius: 6px;
-  padding: 2px 4px;
-  font-size: 0.82rem;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.58);
+  border-radius: 8px;
+  padding: 3px 5px;
+  font-size: 0.84rem;
 }
 
 .hand-setup-ctrl button {
-  width: 22px;
-  height: 22px;
+  min-width: 36px;
+  min-height: 36px;
   padding: 0;
-  border-radius: 4px;
+  border-radius: 7px;
   border: 1px solid #a0814c;
   background: var(--koma-face);
   cursor: pointer;
   font-weight: 700;
+  font-size: 1rem;
 }
 
 .board-wrap {
@@ -635,6 +640,26 @@ dialog::backdrop {
   padding: 6px 2px;
 }
 
+.menu-row select {
+  min-height: var(--tap-min);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.inline-warn {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid #d99b8c;
+  background: #fdf0ec;
+  color: var(--danger);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
 .modal-actions, .btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -735,6 +760,16 @@ dialog::backdrop {
 .study-card-meta {
   font-size: 0.78rem;
   color: var(--muted);
+}
+
+.study-card-desc {
+  font-size: 0.81rem;
+  color: var(--ink);
+  opacity: 0.86;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .qr-box {
@@ -886,7 +921,7 @@ dialog::backdrop {
   .topbar { grid-area: top; }
   .board-stage { grid-area: board; }
   .status-bar { grid-area: status; }
-  #pvpConsentBanner, #pvpOppAssistBar, #pvpDrawResignBar, #copyFallbackRow { grid-area: banners; }
+  #pvpConsentBanner, #pvpDrawResignBar, #copyFallbackRow { grid-area: banners; }
   .move-log {
     grid-area: log;
     flex-wrap: wrap;
@@ -904,23 +939,25 @@ dialog::backdrop {
 
 /* Mobile compact safety (390x844 zero horizontal overflow + full controls in first screen) */
 @media (max-width: 520px) {
-  :root { --top-gap: 6px; }
+  :root { --top-gap: 5px; }
   main { padding-left: 8px; padding-right: 8px; padding-bottom: 10px; gap: 5px; }
-  #appTitle { font-size: 1.15rem; }
-  .top-controls { width: 100%; justify-content: space-between; gap: 5px; }
-  .top-controls select { padding: 0 7px; font-size: 0.84rem; }
-  #levelSelect { flex: 1 1 auto; min-width: 0; max-width: 148px; }
-  #language { flex: 1 1 auto; min-width: 6.2rem; max-width: 122px; }
+  .topbar { flex-wrap: nowrap; gap: 6px; }
+  #appTitle { font-size: 1.08rem; }
+  .version-line { display: none; }
+  .top-controls { flex-wrap: nowrap; gap: 5px; }
+  .top-controls select { padding: 0 7px; font-size: 0.82rem; }
+  #levelSelect { min-width: 0; max-width: 132px; }
   .status-bar { padding: 5px 9px; min-height: 36px; font-size: 0.86rem; }
-  .move-log { padding: 4px 6px; min-height: 40px; }
+  .move-log { padding: 4px 6px; min-height: 38px; }
   .board-stage { gap: 4px; }
-  .board-wrap { max-width: 342px; }
+  .board-wrap { max-width: 374px; }
   .komadai { min-height: 44px; padding: 3px 8px; }
   .action-bar { gap: 5px; }
   .move-slot, .eval-slot, .end-slot { width: 100%; }
   .move-slot button, .end-slot button, #evalBtn { flex: 1; padding: 6px 6px; font-size: 0.83rem; }
   .eval-mini-sel { max-width: 96px; font-size: 0.78rem; }
   .hand-btn { min-height: var(--tap-min); min-width: var(--tap-min); }
+  .hand-setup-ctrl button { min-width: 40px; min-height: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
