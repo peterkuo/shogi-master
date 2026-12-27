@@ -112,10 +112,25 @@
     <section class="board-stage" aria-label="Shogi Board">
       <div id="komadaiTop" class="komadai" aria-label="Top captured pieces"></div>
       <div id="boardWrap" class="board-wrap">
+        <div id="evalBar" class="eval-bar" hidden aria-hidden="true">
+          <div id="evalBarFill" class="eval-bar-fill"></div>
+        </div>
         <svg id="boardSvg" viewBox="0 0 460 500" role="application" aria-label="Shogi board"></svg>
       </div>
       <div id="komadaiBottom" class="komadai" aria-label="Bottom captured pieces"></div>
     </section>
+
+    <div id="reviewStrip" class="review-strip" hidden>
+      <div class="review-strip-head">
+        <button id="reviewMistakesBtn" type="button" class="mini-pill" data-text="reviewMistakesBtn">Review top 3 mistakes</button>
+        <span id="reviewProgressText" class="review-progress-text" hidden></span>
+        <button id="reviewCloseBtn" type="button" class="mini-pill" hidden data-text="close">Close</button>
+      </div>
+      <div id="reviewResults" class="review-results" hidden>
+        <svg id="reviewChart" class="review-chart" viewBox="0 0 280 44" aria-hidden="true"></svg>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </div>
 
     <nav id="playBar" class="action-bar" aria-label="Game controls">
       <div class="move-slot">
@@ -194,6 +209,50 @@
     </section>
   </main>
 
+  <dialog id="helpDialog" class="modal wide-modal" aria-labelledby="guide">
+    <div class="modal-head">
+      <h2 id="guide" data-text="helpTitle">Shogi Guide</h2>
+      <button type="button" class="icon-close" data-close-dialog="helpDialog" aria-label="Close">×</button>
+    </div>
+    <div class="help-body">
+      <p data-html="helpRules"></p>
+      <p data-html="helpLevels"></p>
+      <p data-html="helpShortcuts"></p>
+      <div class="prefs-box">
+        <div class="pref-row pref-row-stack">
+          <span data-text="bgThemeLabel">Page background</span>
+          <div class="bg-theme-controls">
+            <div id="bgThemeSwatches" class="bg-swatches" role="radiogroup" aria-label="Page background">
+              <button type="button" class="bg-swatch" data-bg-theme="warm" style="background:#f4f1e8" aria-label="Warm ivory"></button>
+              <button type="button" class="bg-swatch" data-bg-theme="parchment" style="background:#dfd9cb" aria-label="Parchment"></button>
+              <button type="button" class="bg-swatch" data-bg-theme="sage" style="background:#d3dfd4" aria-label="Sage green"></button>
+              <button type="button" class="bg-swatch" data-bg-theme="slate" style="background:#d4dce3" aria-label="Mist blue"></button>
+              <button type="button" class="bg-swatch" data-bg-theme="walnut" style="background:#231f1b" aria-label="Study dark wood"></button>
+              <button type="button" class="bg-swatch" data-bg-theme="charcoal" style="background:#161918" aria-label="Midnight charcoal"></button>
+            </div>
+            <label class="bg-custom-label">
+              <input id="bgColorPicker" type="color" value="#f4f1e8" aria-label="Custom background">
+            </label>
+          </div>
+        </div>
+        <p class="muted eval-basis-note" data-text="evalBasisNote"></p>
+      </div>
+      <hr class="modal-sep">
+      <!-- web:install -->
+      <button id="update" type="button" hidden data-text="checkUpdate">Check & install update</button>
+      <p data-text="browserUpdates">In a browser tab, refreshing automatically checks for newer releases.</p>
+      <p id="updateStatus" role="status" aria-live="polite"></p>
+      <a id="offline" href="./offline.html" download="shogi-master.html" class="offline-link" data-text="downloadOffline">Download offline HTML</a>
+      <p data-text="downloadHelp">Save a single self-contained HTML file (Ctrl+S / ⌘S) to play offline anywhere.</p>
+      <details id="versions"><summary data-text="olderVersions">Older versions</summary><p><span data-text="pastCurrent">Current</span>: <bdi id="activeVersion" dir="ltr"></bdi></p><p id="versionNotice"></p><ul id="pastVersions"></ul><button id="allVersions" type="button" hidden data-text="showAllVersions">Show all</button></details>
+      <!-- /web:install -->
+      <div class="help-footer">
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · GNU GPL-3.0-or-later (YaneuraOu NNUE WASM)</a>
+        <a href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener" data-text="otherApps">More TaiOne Apps</a>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="promoDialog" class="modal compact-modal">
     <h3 data-text="promotePrompt">Promote this piece?</h3>
     <div class="modal-actions">
@@ -252,7 +311,8 @@
         <button type="button" class="pill-btn active" data-cat="all" data-text="studyCatAll">All</button>
         <button type="button" class="pill-btn" data-cat="opening" data-text="studyCatOpening">Openings</button>
         <button type="button" class="pill-btn" data-cat="master" data-text="studyCatMaster">Master Motifs</button>
-        <button type="button" class="pill-btn" data-cat="tsume" data-text="studyCatTsume">Tsume-Shogi</button>
+        <button id="studyCatTsume" type="button" class="pill-btn" data-cat="tsume" data-text="studyCatTsume">Tsume-Shogi</button>
+        <button id="studyCatMistakes" type="button" class="pill-btn" data-cat="mistakes" data-text="cat_mistakes">Mistakes</button>
       </div>
     </div>
     <div id="studyList" class="study-list"></div>
@@ -356,34 +416,13 @@
       <button id="shareCopySfenBtn" type="button" data-text="shareCopySfen">Copy SFEN</button>
       <button id="shareCopyKifBtn" type="button" data-text="shareCopyKif">Copy KIF</button>
     </div>
+    <label id="shareChallengeRow" class="share-opt-row" hidden>
+      <input id="shareChallengeCheck" type="checkbox">
+      <span data-text="shareChallengeLabel">Share challenge (hide solution)</span>
+    </label>
     <div id="shareRoomRow" class="btn-row" hidden>
       <button id="shareRoomInviteBtn" type="button" data-text="shareRoomLink">Copy Room Invite</button>
       <button id="shareRoomSpectateBtn" type="button" data-text="shareSpectateLink">Copy Spectate Link</button>
-    </div>
-  </dialog>
-
-  <dialog id="helpDialog" class="modal wide-modal" aria-labelledby="guide">
-    <div class="modal-head">
-      <h2 id="guide" data-text="helpTitle">Shogi Guide</h2>
-      <button type="button" class="icon-close" data-close-dialog="helpDialog" aria-label="Close">×</button>
-    </div>
-    <div class="help-body">
-      <p data-html="helpRules"></p>
-      <p data-html="helpLevels"></p>
-      <p data-html="helpShortcuts"></p>
-      <hr class="modal-sep">
-      <!-- web:install -->
-      <button id="update" type="button" hidden data-text="checkUpdate">Check & install update</button>
-      <p data-text="browserUpdates">In a browser tab, refreshing automatically checks for newer releases.</p>
-      <p id="updateStatus" role="status" aria-live="polite"></p>
-      <a id="offline" href="./offline.html" download="shogi-master.html" class="offline-link" data-text="downloadOffline">Download offline HTML</a>
-      <p data-text="downloadHelp">Save a single self-contained HTML file (Ctrl+S / ⌘S) to play offline anywhere.</p>
-      <details id="versions"><summary data-text="olderVersions">Older versions</summary><p><span data-text="pastCurrent">Current</span>: <bdi id="activeVersion" dir="ltr"></bdi></p><p id="versionNotice"></p><ul id="pastVersions"></ul><button id="allVersions" type="button" hidden data-text="showAllVersions">Show all</button></details>
-      <!-- /web:install -->
-      <div class="help-footer">
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · GNU GPL-3.0-or-later (YaneuraOu NNUE WASM)</a>
-        <a href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener" data-text="otherApps">More TaiOne Apps</a>
-      </div>
     </div>
   </dialog>
 

@@ -2,7 +2,18 @@
 
 > 家族共通規則與踩坑請見 [KNOWLEDGE-TWO-PLAYER.md](../../webapp-kit/docs/KNOWLEDGE-TWO-PLAYER.md) 與 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)；專案四層知識見 [KNOWLEDGE.md](./KNOWLEDGE.md)。
 
-## 目標與目前狀態（v004 · 依 R106 全面體檢與修繕）
+## 目標與目前狀態（v005 · Wave 2 棋類修繕：對齊 `TWO-PLAYER-GAME-SPEC.md` v2 ＋ `R163` 護眼配色）
+- **版本**：`v005`（由 `v004` 升級；`offline.html` 已同步重建）。
+- **授權**：**GNU GPL-3.0-or-later**（專案例外：內建單執行緒 YaneuraOu NNUE KP256 WASM ＋ 內嵌 SuishoPetite 權重，未動 `ai.js`/`vendor/`/`config.js` 引擎強度與參數）。
+- **遠端 GitHub / Pages**：`origin` 已連結 [peterkuo/shogi-master](https://github.com/peterkuo/shogi-master)（Pages：`https://peterkuo.github.io/shogi-master/`）。
+- **本輪（v005，2026-12-27）完成項目**：
+  1. **修復 `stability-lint` 錯誤與警告（0 error / 0 warn）**：補齊全域 `[hidden] { display: none !important; }`（R105）；將 `#helpDialog` 移為第一個 `<dialog>` 並移除 `querySelector('dialog[open]')`（R111/R168）；`t(key)` 移除原始 `key` fallback（R095）。
+  2. **手機直向 `390×844` 5 層 Flex 重構**：`main` 改 `display: flex; flex-direction: column; height: 100dvh; overflow: hidden;`（頂列單行 `48px`、狀態列 `28px`、`.board-stage` `flex: 0 0 auto`、`#moveLog` `flex: 1 1 auto` 空棋譜隱藏、`#playBar` `50px` 單排 6 欄貼底）；預設單人隱藏 `#modeBadge`；手機開評估 **0px** 位移。
+  3. **`R163` 護眼背景與功能區同步配色**：`#helpDialog` 新增 6 組校準預設色票＋自訂 `<input id="bgColorPicker" type="color">`（WCAG 亮度自動推導功能區與高對比文字），深色微降棋盤/駒台亮度，持久化至 `taione:shogi-master:v1`（18 語系 209 keys）。
+  4. **`v2` 體驗升級**：新增 `#evalBar`（桌機 `10×531px`／手機 `4px` 水平，`0px` 位移）、`#evalBtn.is-thinking` 脈衝圓點與 `evalBasisNote`；猜招 **±3% 好手同認**（`studyGuessGood`）＋ `#shareChallengeCheck`（`?study=<id>&ply=<n>&challenge=1` 不破梗）；賽後「覆盤找 3 大失誤」（`#reviewStrip`，走輕量 `assistCap: 5` 快速掃描不拖慢 WASM）＋ 本機錯題本 `shogi-master.mistakes`（`#studyDialog` `mistakes` 分頁）；`#boardSvg` Pointer 拖曳雙模式（觸控上偏 `30px`、`1.15x` 放大）；保留既有線上認輸二次點擊確認（R099）。
+  5. **驗收結果（v005）**：重建 `offline.html`；`node --test tools/verify.mjs tests/shogi-master.test.mjs` **21/21 PASS**（含 YaneuraOu NNUE WASM 與 MultiPV）；`stability-lint shogi-master` **0 error / 0 warn**；`stability-smoke shogi-master` **7/8 gates PASS**（Gate 8 `board-status-gap` 48px 屬工具假陽性：`div.status-bar`→`#komadaiTop` 緊鄰、`#komadaiTop` `40px` 持駒台位於上方，已送交共通規範提案 **`R173`** / `id=2978`）；無頭 Edge CDP（`390×844` 預設/`de`/`ar` RTL：0 溢位、頂列 `48px`、重疊 `0px`、按鈕 `50px`、`evalShift=0px`；`1280×800` R163 深茶木/`#112233`、QR `177×177`、`file://` `offline.html`）PASS。
+
+## 歷史狀態（v004 · 依 R106 全面體檢與修繕）
 - **版本**：`v004`（由 `v003` 升級；`offline.html` 已同步重建）。
 - **授權**：**GNU GPL-3.0-or-later**（專案例外：內建單執行緒 YaneuraOu NNUE KP256 WASM ＋ 內嵌 SuishoPetite 權重，免 `SharedArrayBuffer` / COOP / COEP，單檔 `offline.html` 完全離線運行）。
 - **遠端 GitHub / Pages**：`origin` 已連結 [peterkuo/shogi-master](https://github.com/peterkuo/shogi-master)（Pages：`https://peterkuo.github.io/shogi-master/`）。
