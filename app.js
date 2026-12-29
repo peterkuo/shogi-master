@@ -150,6 +150,16 @@
   // AI & Evaluation state
   let aiBusy = false;
   let aiToken = 0;
+  let aiDelay = null;
+  function cancelAiMove() {
+    aiToken++;
+    aiBusy = false;
+    if (aiDelay) {
+      clearTimeout(aiDelay.timer);
+      aiDelay.resolve();
+      aiDelay = null;
+    }
+  }
   let evalActive = false;
   let evalToken = 0;
   let evalProfile = 'fast';
@@ -409,6 +419,7 @@
         st = E.applyMove(st, m, { trusted: true });
         newStates.push(st);
       }
+      cancelAiMove();
       initialSfen = sfen;
       states = newStates;
       moves = newMoves;
@@ -1441,8 +1452,7 @@
   function jumpToPly(ply) {
     if (mode === 'online' && pvpSession && pvpSession.isConnected()) return;
     stopStudyAuto();
-    aiToken++;
-    aiBusy = false;
+    cancelAiMove();
     if (typeof AI.cancelSearch === 'function') AI.cancelSearch();
     viewPly = Math.max(0, Math.min(states.length - 1, ply));
     selectedSq = -1;
@@ -1457,20 +1467,25 @@
     if (mode !== 'ai') return;
     const st = currentState();
     if (st.winner || st.turn === humanSide) return;
-    const myTok = ++aiToken;
+    cancelAiMove();
+    const myTok = aiToken;
+    const stillCurrent = () => myTok === aiToken && mode === 'ai' && currentState() === st && st.turn !== humanSide;
     aiBusy = true;
     renderStatusAndControls();
 
     // Small visual yield so user's move renders immediately
-    await new Promise(r => setTimeout(r, 35));
-    if (myTok !== aiToken) return;
+    await new Promise(resolve => {
+      aiDelay = { resolve, timer: setTimeout(resolve, 35) };
+    });
+    if (myTok === aiToken) aiDelay = null;
+    if (!stillCurrent()) return;
 
     try {
       const m = await AI.chooseMoveAsync(st, level, {
         initialSfen,
         movesUsi: moves.slice(0, viewPly).map(mv => E.moveToUsi(mv))
       });
-      if (myTok !== aiToken) return;
+      if (!stillCurrent()) return;
       aiBusy = false;
       if (!m) { renderAll(); return; }
       if (!isViewingLatest()) {
@@ -1596,6 +1611,7 @@
 
   // Setup mode functions
   function enterSetupMode() {
+    cancelAiMove();
     stopStudyAuto();
     closePvpIfOpen();
     exitGuessMode({ restoreEval: false });
@@ -1724,6 +1740,7 @@
   }
 
   function startPvpSession(role, code) {
+    cancelAiMove();
     closePvpIfOpen();
     stopStudyAuto();
     exitGuessMode({ restoreEval: false });
@@ -2535,8 +2552,7 @@
   function startFreshGame(newMode, side = 'b') {
     stopStudyAuto();
     closePvpIfOpen();
-    aiToken++;
-    aiBusy = false;
+    cancelAiMove();
     evalActive = false;
     evalPausedByGuess = false;
     studyGuessMode = false;
