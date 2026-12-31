@@ -210,7 +210,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "Mistakes",
     "mistakesEmpty": "No saved mistakes yet.",
-    "evalBarLabel": "Sente win rate {pct}%"
+    "evalBarLabel": "Sente win rate {pct}%",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish"
   },
   "zh-TW": {
     "appTitle": "將棋大師",
@@ -421,7 +423,9 @@ const messages = {
     "reviewMistakeItem": "第 {ply} 步 {move}（−{drop}%）",
     "cat_mistakes": "我的錯題本",
     "mistakesEmpty": "尚無錯題紀錄。",
-    "evalBarLabel": "先手勝率 {pct}%"
+    "evalBarLabel": "先手勝率 {pct}%",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    "feedback": "回報問題／建議／敲碗"
   },
   "zh-CN": {
     "appTitle": "将棋大师",
@@ -632,7 +636,9 @@ const messages = {
     "reviewMistakeItem": "第 {ply} 步 {move}（−{drop}%）",
     "cat_mistakes": "我的错题本",
     "mistakesEmpty": "暂无错题记录。",
-    "evalBarLabel": "先手胜率 {pct}%"
+    "evalBarLabel": "先手胜率 {pct}%",
+    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+    "feedback": "反馈问题／建议／许愿"
   },
   "ja": {
     "appTitle": "将棋マスター",
@@ -843,7 +849,9 @@ const messages = {
     "reviewMistakeItem": "{ply}手目 {move}（−{drop}%）",
     "cat_mistakes": "ミス集",
     "mistakesEmpty": "保存されたミスはまだありません。",
-    "evalBarLabel": "先手勝率 {pct}%"
+    "evalBarLabel": "先手勝率 {pct}%",
+    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
+    "feedback": "不具合報告・ご提案・リクエスト"
   },
   "ko": {
     "appTitle": "쇼기 마스터",
@@ -1054,7 +1062,9 @@ const messages = {
     "reviewMistakeItem": "{ply}수 {move} (−{drop}%)",
     "cat_mistakes": "오답 노트",
     "mistakesEmpty": "저장된 실수가 없습니다.",
-    "evalBarLabel": "선수 승률 {pct}%"
+    "evalBarLabel": "선수 승률 {pct}%",
+    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청"
   },
   "es": {
     "appTitle": "Maestro de Shogi",
@@ -1265,7 +1275,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "Errores",
     "mistakesEmpty": "Aún no hay errores guardados.",
-    "evalBarLabel": "Victoria Sente {pct}%"
+    "evalBarLabel": "Victoria Sente {pct}%",
+    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    "feedback": "Reportar problema / sugerencia / idea"
   },
   "pt": {
     "appTitle": "Mestre de Shogi",
@@ -1476,7 +1488,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "Erros",
     "mistakesEmpty": "Ainda não há erros salvos.",
-    "evalBarLabel": "Vitória Sente {pct}%"
+    "evalBarLabel": "Vitória Sente {pct}%",
+    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
+    "feedback": "Relatar problema / sugestão / ideia"
   },
   "fr": {
     "appTitle": "Maître de Shogi",
@@ -1687,7 +1701,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "Erreurs",
     "mistakesEmpty": "Aucune erreur enregistrée.",
-    "evalBarLabel": "Gain Sente {pct}%"
+    "evalBarLabel": "Gain Sente {pct}%",
+    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    "feedback": "Signaler un bug / suggestion / idée"
   },
   "de": {
     "appTitle": "Shogi Meister",
@@ -1898,7 +1914,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "Fehlerbuch",
     "mistakesEmpty": "Noch keine Fehler gespeichert.",
-    "evalBarLabel": "Sente Gewinnquote {pct}%"
+    "evalBarLabel": "Sente Gewinnquote {pct}%",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    "feedback": "Problem melden / Vorschlag / Wunsch"
   },
   "it": {
     "appTitle": "Maestro di Shogi",
@@ -2109,7 +2127,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "Errori",
     "mistakesEmpty": "Nessun errore salvato.",
-    "evalBarLabel": "Vittoria Sente {pct}%"
+    "evalBarLabel": "Vittoria Sente {pct}%",
+    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
+    "feedback": "Segnala problema / suggerimento / idea"
   },
   "ru": {
     "appTitle": "Мастер сёги",
@@ -2320,7 +2340,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "Ошибки",
     "mistakesEmpty": "Сохранённых ошибок пока нет.",
-    "evalBarLabel": "Шансы Сэнтэ {pct}%"
+    "evalBarLabel": "Шансы Сэнтэ {pct}%",
+    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
+    "feedback": "Сообщить о проблеме / идея / пожелание"
   },
   "tr": {
     "appTitle": "Şogi Ustası",
@@ -2531,7 +2553,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "Hatalarım",
     "mistakesEmpty": "Henüz kayıtlı hata yok.",
-    "evalBarLabel": "Sente kazanma {pct}%"
+    "evalBarLabel": "Sente kazanma {pct}%",
+    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği"
   },
   "ar": {
     "appTitle": "أستاذ الشوغي",
@@ -2742,7 +2766,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "أخطائي",
     "mistakesEmpty": "لا توجد أخطاء محفوظة بعد.",
-    "evalBarLabel": "نسبة فوز سنتي {pct}%"
+    "evalBarLabel": "نسبة فوز سنتي {pct}%",
+    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   "hi": {
     "appTitle": "शोगी मास्टर",
@@ -2953,7 +2979,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "गलती पुस्तिका",
     "mistakesEmpty": "अभी कोई सहेजी गई गलती नहीं।",
-    "evalBarLabel": "सेंते जीत दर {pct}%"
+    "evalBarLabel": "सेंते जीत दर {pct}%",
+    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   "bn": {
     "appTitle": "শোগি মাস্টার",
@@ -3164,7 +3192,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "ভুলের খাতা",
     "mistakesEmpty": "এখনো কোনো ভুল সংরক্ষিত নেই।",
-    "evalBarLabel": "সেন্তে জয়ের হার {pct}%"
+    "evalBarLabel": "সেন্তে জয়ের হার {pct}%",
+    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   "id": {
     "appTitle": "Master Shogi",
@@ -3375,7 +3405,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "Kesalahan",
     "mistakesEmpty": "Belum ada kesalahan tersimpan.",
-    "evalBarLabel": "Peluang menang Sente {pct}%"
+    "evalBarLabel": "Peluang menang Sente {pct}%",
+    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
+    "feedback": "Laporkan masalah / saran / ide aplikasi"
   },
   "vi": {
     "appTitle": "Cờ Shogi Đại Sư",
@@ -3586,7 +3618,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "Sổ lỗi sai",
     "mistakesEmpty": "Chưa có lỗi sai nào được lưu.",
-    "evalBarLabel": "Tỷ lệ thắng Tiên {pct}%"
+    "evalBarLabel": "Tỷ lệ thắng Tiên {pct}%",
+    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   "th": {
     "appTitle": "เซียนโชงิ",
@@ -3797,7 +3831,9 @@ const messages = {
     "reviewMistakeItem": "#{ply} {move} (−{drop}%)",
     "cat_mistakes": "สมุดจุดพลาด",
     "mistakesEmpty": "ยังไม่มีจุดพลาดที่บันทึกไว้",
-    "evalBarLabel": "อัตราชนะฝ่ายเซนเตะ {pct}%"
+    "evalBarLabel": "อัตราชนะฝ่ายเซนเตะ {pct}%",
+    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 };
 
