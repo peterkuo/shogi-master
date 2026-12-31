@@ -1134,7 +1134,7 @@
       const sidePct = Math.max(1, Math.min(99, lastEval.winPct));
       sentePct = st.turn === 'b' ? sidePct : (100 - sidePct);
     }
-    const isWide = window.matchMedia && window.matchMedia('(min-width: 860px)').matches;
+    const isWide = window.matchMedia && window.matchMedia('(min-width: 860px), (min-width: 760px) and (max-height: 460px)').matches;
     if (isWide) {
       fill.style.width = '100%';
       fill.style.height = `${sentePct}%`;

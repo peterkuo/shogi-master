@@ -1159,29 +1159,67 @@ dialog::backdrop {
   opacity: 0;
 }
 
-/* Desktop 2-column layout (aligned with xiangqi) */
-@media (min-width: 860px) {
+/* Desktop 2-column R107 full-bleed layout (aligned with xiangqi) */
+@media (min-width: 860px), (min-width: 760px) and (max-height: 460px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
   main {
     display: grid;
-    height: auto;
-    overflow: visible;
-    padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) 14px calc(env(safe-area-inset-bottom, 0px) + 18px);
-    grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+    max-width: none;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: 10px 14px;
+    grid-template-columns: minmax(0, 1fr) minmax(304px, 340px);
+    grid-template-rows: auto auto auto auto minmax(0, 1fr) auto auto;
     grid-template-areas:
-      "top top"
+      "board top"
       "board status"
       "board banners"
       "board review"
       "board log"
       "board actions"
       "board extra";
-    align-items: start;
-    gap: 10px 18px;
+    align-items: stretch;
+    gap: 8px 16px;
   }
 
-  .topbar { grid-area: top; max-height: none; }
-  .board-stage { grid-area: board; }
-  .board-wrap { max-width: 490px; }
+  .topbar {
+    grid-area: top;
+    max-height: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .top-controls { width: 100%; }
+  #levelSelect { flex: 1 1 auto; min-width: 0; }
+  .board-stage {
+    grid-area: board;
+    min-height: 0;
+    height: 100%;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .hand-rack {
+    width: 100%;
+    max-width: min(100%, calc((100dvh - 108px) * 0.92));
+    flex: 0 0 auto;
+  }
+  .board-wrap {
+    width: auto;
+    height: 100%;
+    max-width: min(100%, calc((100dvh - 108px) * 0.92));
+    max-height: calc(100dvh - 108px);
+    flex: 0 1 auto;
+  }
   .eval-bar {
     top: 0;
     bottom: 0;
@@ -1199,8 +1237,10 @@ dialog::backdrop {
   .review-strip { grid-area: review; }
   .move-log {
     grid-area: log;
+    min-height: 0;
+    max-height: none;
+    height: 100%;
     flex-wrap: wrap;
-    max-height: 220px;
     overflow-y: auto;
     overflow-x: hidden;
     align-content: flex-start;
@@ -1267,4 +1307,18 @@ dialog::backdrop {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+@media (min-width:760px) and (max-height:460px) {
+  main {
+    grid-template-columns: min(42vw, calc((100dvh - var(--top-gap) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 14px) * .92)) minmax(0,1fr);
+    grid-template-areas:
+      "board top" "board upper" "board lower" "board status"
+      "board banners" "board review" "board log" "board actions" "board extra";
+    gap: 4px 12px;
+  }
+  .board-stage { display: contents; }
+  .board-wrap { grid-area: board; align-self: start; }
+  #komadaiTop { grid-area: upper; }
+  #komadaiBottom { grid-area: lower; }
 }
